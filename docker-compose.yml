@@ -1,0 +1,76 @@
+# SmartBeauty Core System — entorno de ejecución del prototipo (EA2)
+# Uso:  docker compose up -d   →   http://localhost:8000
+#       bandeja de correo (Mailpit) → http://localhost:8025
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: smartbeauty_app
+    working_dir: /var/www/html
+    volumes:
+      - ./src:/var/www/html
+    ports:
+      - "8000:80"
+    env_file:
+      - ./src/.env
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - smartbeauty
+
+  # Ejecuta el scheduler de Laravel cada minuto (lista de espera, recordatorios, retoques)
+  scheduler:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: smartbeauty_scheduler
+    working_dir: /var/www/html
+    command: php artisan schedule:work
+    volumes:
+      - ./src:/var/www/html
+    env_file:
+      - ./src/.env
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - smartbeauty
+
+  db:
+    image: mysql:8.0
+    container_name: smartbeauty_db
+    environment:
+      MYSQL_DATABASE: smartbeauty
+      MYSQL_USER: smartbeauty
+      MYSQL_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - smartbeauty
+
+  # SMTP de captura: todo correo se ve en http://localhost:8025 (equivalente local del SMTP de cPanel)
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: smartbeauty_mailpit
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+    networks:
+      - smartbeauty
+
+volumes:
+  db_data:
+
+networks:
+  smartbeauty:
+    driver: bridge
