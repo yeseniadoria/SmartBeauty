@@ -1,0 +1,20 @@
+# ============================================================
+#  SmartBeauty Core System — exclusiones del repositorio raíz
+# ============================================================
+
+# ---- Sistema operativo ----
+.DS_Store
+
+# ---- Documentos base / rúbricas (NO versionar) ----
+/*.pdf
+/*.PDF
+/*.PNG
+/*.png
+/SPECS.md
+
+# ---- OneDrive y archivos temporales ----
+.~*
+~$*
+*.tmp
+*.lock
+desktop.ini
