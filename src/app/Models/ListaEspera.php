@@ -10,6 +10,17 @@ class ListaEspera extends Model
 {
     protected $table = 'lista_espera';
 
+    /** Constantes de estado de la inscripción en la cola. */
+    public const ESTADO_EN_COLA = 'EN_COLA';
+
+    public const ESTADO_OFERTADO = 'OFERTADO';
+
+    public const ESTADO_EXPIRADO = 'EXPIRADO';
+
+    public const ESTADO_CONFIRMADO = 'CONFIRMADO';
+
+    public const ESTADO_RETIRADO = 'RETIRADO';
+
     protected $fillable = [
         'cliente_id',
         'servicio_id',

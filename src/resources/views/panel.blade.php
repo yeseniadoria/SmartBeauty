@@ -41,6 +41,9 @@
             <x-panel-card titulo="Puestos y capacidad" ruta="admin.puestos.index">
                 Estaciones físicas y parámetros operativos del local.
             </x-panel-card>
+            <x-panel-card titulo="Ciclos de retoque" ruta="admin.retoques.index">
+                Fechas estimadas de retorno y recordatorios de fidelización.
+            </x-panel-card>
         @elseif ($usuario->rol === 'PROFESIONAL')
             <x-panel-card titulo="Mi agenda" ruta="agenda.index">
                 Bloques asignados y estado de cada cita.
@@ -51,6 +54,9 @@
             </x-panel-card>
             <x-panel-card titulo="Mis citas" ruta="mis-citas.index">
                 Historial, confirmaciones y reprogramaciones.
+            </x-panel-card>
+            <x-panel-card titulo="Lista de espera" ruta="lista-espera.index">
+                Inscríbete y recibe aviso si se libera un cupo para tu día ideal.
             </x-panel-card>
         @endif
     </div>

@@ -2,12 +2,18 @@
 
 use App\Http\Controllers\Admin\AdicionalController;
 use App\Http\Controllers\Admin\PuestoController;
+use App\Http\Controllers\Admin\RetoqueController;
 use App\Http\Controllers\Admin\ServicioController;
+use App\Http\Controllers\Agenda\AceptarOfertaEsperaController;
+use App\Http\Controllers\Agenda\AceptarOfertaPublicaController;
 use App\Http\Controllers\Agenda\CancelarCitaController;
 use App\Http\Controllers\Agenda\ConfirmarCitaController;
 use App\Http\Controllers\Agenda\DisponibilidadController;
+use App\Http\Controllers\Agenda\InscribirListaEsperaController;
+use App\Http\Controllers\Agenda\ListaEsperaController;
 use App\Http\Controllers\Agenda\MiAgendaController;
 use App\Http\Controllers\Agenda\MisCitasController;
+use App\Http\Controllers\Agenda\RechazarOfertaEsperaController;
 use App\Http\Controllers\Agenda\ReenviarConfirmacionCitaController;
 use App\Http\Controllers\Agenda\ReservaController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
@@ -27,6 +33,11 @@ Route::redirect('/', '/panel');
 Route::get('/c/{uuid}', ConfirmarCitaController::class)
     ->middleware('signed')
     ->name('citas.confirmar');
+
+// Aceptación pública del cupo de lista de espera mediante enlace firmado (RF-05 · RN-18).
+Route::get('/oe/{uuid}', AceptarOfertaPublicaController::class)
+    ->middleware('signed')
+    ->name('ofertas.aceptar');
 
 // Invitados
 Route::middleware('guest')->group(function () {
@@ -71,6 +82,9 @@ Route::middleware(['auth', 'role:ADMIN'])
         Route::put('/puestos/{puesto}', [PuestoController::class, 'update'])->name('puestos.update');
         Route::patch('/puestos/{puesto}/deshabilitar', [PuestoController::class, 'deshabilitar'])->name('puestos.deshabilitar');
         Route::patch('/puestos/{puesto}/habilitar', [PuestoController::class, 'habilitar'])->name('puestos.habilitar');
+
+        // Ciclos de retoque y fidelización (RF-06)
+        Route::get('/retoques', [RetoqueController::class, 'index'])->name('retoques.index');
     });
 
 // Cliente — motor de reservas (RF-03)
@@ -83,6 +97,12 @@ Route::middleware(['auth', 'role:CLIENTE'])->group(function () {
     Route::post('/citas/{uuid}/confirmacion', ReenviarConfirmacionCitaController::class)
         ->middleware('throttle:3,10')
         ->name('citas.confirmacion.reenviar');
+
+    // Lista de espera: inscripción y gestión de la oferta vigente (RF-05)
+    Route::get('/lista-espera', [ListaEsperaController::class, 'index'])->name('lista-espera.index');
+    Route::post('/lista-espera', InscribirListaEsperaController::class)->name('lista-espera.store');
+    Route::post('/lista-espera/{uuid}/aceptar', AceptarOfertaEsperaController::class)->name('lista-espera.aceptar');
+    Route::post('/lista-espera/{uuid}/rechazar', RechazarOfertaEsperaController::class)->name('lista-espera.rechazar');
 });
 
 // Profesional — agenda propia (RF-03)

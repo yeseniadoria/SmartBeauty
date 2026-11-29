@@ -14,9 +14,13 @@ use Illuminate\Support\Facades\DB;
  */
 class CancelacionService
 {
+    public function __construct(private readonly ListaEsperaService $listaEspera)
+    {
+    }
+
     public function cancelar(string $uuid, Cliente $cliente, ?string $motivo = null): Cita
     {
-        return DB::transaction(function () use ($uuid, $cliente, $motivo): Cita {
+        $cita = DB::transaction(function () use ($uuid, $cliente, $motivo): Cita {
             $cita = Cita::query()
                 ->where('uuid', $uuid)
                 ->where('cliente_id', $cliente->id)
@@ -73,5 +77,11 @@ class CancelacionService
 
             return $cita;
         });
+
+        // RF-05: el cupo liberado se oferta a la lista de espera una vez confirmada
+        // la cancelación (fuera de la transacción para no despachar correos antes del commit).
+        $this->listaEspera->ofertarCupo($cita->refresh());
+
+        return $cita;
     }
 }

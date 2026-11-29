@@ -9,6 +9,15 @@ class OfertaEspera extends Model
 {
     protected $table = 'ofertas_espera';
 
+    /** Constantes de estado de la oferta. */
+    public const ESTADO_ENVIADA = 'ENVIADA';
+
+    public const ESTADO_ACEPTADA = 'ACEPTADA';
+
+    public const ESTADO_RECHAZADA = 'RECHAZADA';
+
+    public const ESTADO_EXPIRADA = 'EXPIRADA';
+
     /** La tabla solo define created_at. */
     public $timestamps = false;
 

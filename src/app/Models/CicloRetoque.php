@@ -9,6 +9,15 @@ class CicloRetoque extends Model
 {
     protected $table = 'ciclos_retoque';
 
+    /** Constantes de estado del ciclo de retoque. */
+    public const ESTADO_PENDIENTE_RECORDATORIO = 'PENDIENTE_RECORDATORIO';
+
+    public const ESTADO_RECORDADO = 'RECORDADO';
+
+    public const ESTADO_ATENDIDO = 'ATENDIDO';
+
+    public const ESTADO_DESCARTADO = 'DESCARTADO';
+
     protected $fillable = [
         'cliente_id',
         'cita_id',
