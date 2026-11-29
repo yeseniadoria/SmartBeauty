@@ -1,0 +1,79 @@
+<?php
+
+use App\Http\Controllers\Admin\AdicionalController;
+use App\Http\Controllers\Admin\PuestoController;
+use App\Http\Controllers\Admin\ServicioController;
+use App\Http\Controllers\Agenda\DisponibilidadController;
+use App\Http\Controllers\Agenda\MiAgendaController;
+use App\Http\Controllers\Agenda\MisCitasController;
+use App\Http\Controllers\Agenda\ReservaController;
+use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\PanelController;
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Rutas web — SmartBeauty Core System
+|--------------------------------------------------------------------------
+| Las rutas de negocio se agregan en las siguientes iteraciones (RF-02, RF-03…).
+*/
+
+Route::redirect('/', '/panel');
+
+// Invitados
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
+    Route::post('/login', [AuthenticatedSessionController::class, 'store'])
+        ->middleware('throttle:5,1')
+        ->name('login.store');
+});
+
+Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
+    ->middleware('auth')
+    ->name('logout');
+
+// Autenticados
+Route::middleware('auth')->group(function () {
+    Route::get('/panel', [PanelController::class, 'index'])->name('panel');
+});
+
+// Administración — Gestión paramétrica del catálogo de servicios (RF-02)
+Route::middleware(['auth', 'role:ADMIN'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        // Catálogo de servicios
+        Route::get('/servicios', [ServicioController::class, 'index'])->name('servicios.index');
+        Route::post('/servicios', [ServicioController::class, 'store'])->name('servicios.store');
+        Route::put('/servicios/{servicio}', [ServicioController::class, 'update'])->name('servicios.update');
+        Route::patch('/servicios/{servicio}/deshabilitar', [ServicioController::class, 'deshabilitar'])->name('servicios.deshabilitar');
+        Route::patch('/servicios/{servicio}/habilitar', [ServicioController::class, 'habilitar'])->name('servicios.habilitar');
+
+        // Adicionales
+        Route::get('/adicionales', [AdicionalController::class, 'index'])->name('adicionales.index');
+        Route::post('/adicionales', [AdicionalController::class, 'store'])->name('adicionales.store');
+        Route::put('/adicionales/{adicional}', [AdicionalController::class, 'update'])->name('adicionales.update');
+        Route::put('/adicionales/{adicional}/precios', [AdicionalController::class, 'precios'])->name('adicionales.precios');
+        Route::patch('/adicionales/{adicional}/deshabilitar', [AdicionalController::class, 'deshabilitar'])->name('adicionales.deshabilitar');
+        Route::patch('/adicionales/{adicional}/habilitar', [AdicionalController::class, 'habilitar'])->name('adicionales.habilitar');
+
+        // Puestos
+        Route::get('/puestos', [PuestoController::class, 'index'])->name('puestos.index');
+        Route::post('/puestos', [PuestoController::class, 'store'])->name('puestos.store');
+        Route::put('/puestos/{puesto}', [PuestoController::class, 'update'])->name('puestos.update');
+        Route::patch('/puestos/{puesto}/deshabilitar', [PuestoController::class, 'deshabilitar'])->name('puestos.deshabilitar');
+        Route::patch('/puestos/{puesto}/habilitar', [PuestoController::class, 'habilitar'])->name('puestos.habilitar');
+    });
+
+// Cliente — motor de reservas (RF-03)
+Route::middleware(['auth', 'role:CLIENTE'])->group(function () {
+    Route::get('/agenda/disponibilidad', [DisponibilidadController::class, 'index'])->name('reservar.index');
+    Route::get('/agenda/disponibilidad/slots', [DisponibilidadController::class, 'slots'])->name('reservar.slots');
+    Route::post('/agenda/reservar', [ReservaController::class, 'store'])->name('reservar.store');
+    Route::get('/mis-citas', [MisCitasController::class, 'index'])->name('mis-citas.index');
+});
+
+// Profesional — agenda propia (RF-03)
+Route::middleware(['auth', 'role:PROFESIONAL,ADMIN'])->group(function () {
+    Route::get('/mi-agenda', [MiAgendaController::class, 'index'])->name('agenda.index');
+});
