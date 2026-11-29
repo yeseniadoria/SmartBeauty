@@ -3,9 +3,12 @@
 use App\Http\Controllers\Admin\AdicionalController;
 use App\Http\Controllers\Admin\PuestoController;
 use App\Http\Controllers\Admin\ServicioController;
+use App\Http\Controllers\Agenda\CancelarCitaController;
+use App\Http\Controllers\Agenda\ConfirmarCitaController;
 use App\Http\Controllers\Agenda\DisponibilidadController;
 use App\Http\Controllers\Agenda\MiAgendaController;
 use App\Http\Controllers\Agenda\MisCitasController;
+use App\Http\Controllers\Agenda\ReenviarConfirmacionCitaController;
 use App\Http\Controllers\Agenda\ReservaController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\PanelController;
@@ -19,6 +22,11 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::redirect('/', '/panel');
+
+// Confirmación pública mediante enlace firmado enviado por correo.
+Route::get('/c/{uuid}', ConfirmarCitaController::class)
+    ->middleware('signed')
+    ->name('citas.confirmar');
 
 // Invitados
 Route::middleware('guest')->group(function () {
@@ -71,6 +79,10 @@ Route::middleware(['auth', 'role:CLIENTE'])->group(function () {
     Route::get('/agenda/disponibilidad/slots', [DisponibilidadController::class, 'slots'])->name('reservar.slots');
     Route::post('/agenda/reservar', [ReservaController::class, 'store'])->name('reservar.store');
     Route::get('/mis-citas', [MisCitasController::class, 'index'])->name('mis-citas.index');
+    Route::post('/citas/{uuid}/cancelar', CancelarCitaController::class)->name('citas.cancelar');
+    Route::post('/citas/{uuid}/confirmacion', ReenviarConfirmacionCitaController::class)
+        ->middleware('throttle:3,10')
+        ->name('citas.confirmacion.reenviar');
 });
 
 // Profesional — agenda propia (RF-03)

@@ -26,7 +26,6 @@
             @if ($profesional && $profesional->especialidad)
                 · {{ $profesional->especialidad }}
             @endif
-            (RF-03).
         </p>
     </div>
 

@@ -10,7 +10,7 @@
 @section('content')
     <div class="mb-6">
         <h1 class="text-2xl font-semibold text-slate-900">Reservar hora</h1>
-        <p class="text-sm text-slate-500">Elige técnica, adicionales (diseño/retiro) y una especialista disponible (RF-03).</p>
+        <p class="text-sm text-slate-500">Elige técnica, adicionales (diseño/retiro) y una especialista disponible.</p>
     </div>
 
     @if ($errors->any())
@@ -191,7 +191,7 @@
                     const info = document.createElement('div');
                     info.className = 'flex items-center gap-3';
                     info.innerHTML =
-                        '<span class="rounded-md bg-slate-900 px-2.5 py-1 text-sm font-semibold text-white">' + slot.hora + '</span>' +
+                        '<span class="rounded-md border border-slate-300 bg-slate-100 px-2.5 py-1 text-sm font-bold text-slate-900">' + slot.hora + '</span>' +
                         '<span class="h-3 w-3 rounded-full" style="background:' + (slot.color || '#EC4899') + '"></span>' +
                         '<span class="text-sm text-slate-600">' + slot.profesional + '</span>';
                     form.appendChild(info);

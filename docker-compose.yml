@@ -38,6 +38,24 @@ services:
     networks:
       - smartbeauty
 
+  # Procesa los correos transaccionales con reintentos.
+  queue:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: smartbeauty_queue
+    working_dir: /var/www/html
+    command: php artisan queue:work database --sleep=3 --tries=3 --timeout=30
+    volumes:
+      - ./src:/var/www/html
+    env_file:
+      - ./src/.env
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - smartbeauty
+
   db:
     image: mysql:8.0
     container_name: smartbeauty_db

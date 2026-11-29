@@ -11,7 +11,7 @@
 @section('content')
     <div class="mb-6">
         <h1 class="text-2xl font-semibold text-slate-900">Puestos y capacidad</h1>
-        <p class="text-sm text-slate-500">Estaciones físicas y parámetros operativos del local (RF-02).</p>
+        <p class="text-sm text-slate-500">Estaciones físicas y parámetros operativos del local.</p>
     </div>
 
     <x-admin-tabs activa="puestos" />

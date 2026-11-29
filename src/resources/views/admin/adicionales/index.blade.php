@@ -15,7 +15,7 @@
 
     <div class="mb-6">
         <h1 class="text-2xl font-semibold text-slate-900">Adicionales</h1>
-        <p class="text-sm text-slate-500">Niveles de diseño y retiros con su precio por servicio (RF-02).</p>
+        <p class="text-sm text-slate-500">Niveles de diseño y retiros con su precio por servicio.</p>
     </div>
 
     <x-admin-tabs activa="adicionales" />

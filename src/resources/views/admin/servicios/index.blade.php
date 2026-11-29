@@ -15,7 +15,7 @@
 
     <div class="mb-6">
         <h1 class="text-2xl font-semibold text-slate-900">Catálogo de servicios</h1>
-        <p class="text-sm text-slate-500">Administra servicios, precios, duraciones y parámetros operativos (RF-02).</p>
+        <p class="text-sm text-slate-500">Administra servicios, precios, duraciones y parámetros operativos.</p>
     </div>
 
     <x-admin-tabs activa="servicios" />

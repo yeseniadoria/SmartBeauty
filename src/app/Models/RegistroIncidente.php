@@ -20,6 +20,7 @@ class RegistroIncidente extends Model
         'entidad_ref_id',
         'accion_contingencia',
         'usuario_id',
+        'created_at',
     ];
 
     public function usuario(): BelongsTo

@@ -42,6 +42,23 @@
     </header>
 
     <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        @auth
+            <nav aria-label="Navegación de la aplicación" class="mb-6 flex flex-wrap items-center gap-2">
+                @unless (request()->routeIs('panel'))
+                    <a href="{{ route('panel') }}"
+                       data-history-back
+                       class="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:border-pink-300 hover:bg-pink-50 hover:text-pink-700">
+                        <span aria-hidden="true">&larr;</span>
+                        Volver
+                    </a>
+                @endunless
+                <a href="{{ route('panel') }}"
+                   class="inline-flex items-center rounded-md border border-pink-200 bg-pink-50 px-3 py-2 text-sm font-medium text-pink-700 transition hover:border-pink-300 hover:bg-pink-100">
+                    Inicio
+                </a>
+            </nav>
+        @endauth
+
         @if (session('status'))
             <div class="mb-6 rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
                 {{ session('status') }}
@@ -51,5 +68,25 @@
         @yield('content')
     </main>
 </div>
+<script>
+    (() => {
+        const backLink = document.querySelector('[data-history-back]');
+
+        if (!backLink) return;
+
+        backLink.addEventListener('click', (event) => {
+            if (!document.referrer || window.history.length < 2) return;
+
+            try {
+                if (new URL(document.referrer).origin !== window.location.origin) return;
+            } catch {
+                return;
+            }
+
+            event.preventDefault();
+            window.history.back();
+        });
+    })();
+</script>
 </body>
 </html>
