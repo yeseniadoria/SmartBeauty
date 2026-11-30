@@ -13,8 +13,6 @@
         <p class="text-sm text-slate-500">Bloques de atención por especialista y día de la semana (RN-22).</p>
     </div>
 
-    <x-admin-tabs activa="horarios" />
-
     @if ($profesionales->isEmpty())
         <div class="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500 shadow-sm">
             No hay especialistas activas. Registra una en <a href="{{ route('admin.usuarios.index') }}" class="font-medium text-pink-600 hover:underline">Usuarios</a>.

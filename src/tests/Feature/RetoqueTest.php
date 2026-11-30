@@ -5,12 +5,17 @@ namespace Tests\Feature;
 use App\Models\CicloRetoque;
 use App\Models\Cita;
 use App\Models\Cliente;
+use App\Models\CorreoLog;
 use App\Models\Profesional;
 use App\Models\Servicio;
 use App\Models\User;
+use App\Jobs\EnviarRecordatorioRetoque;
+use App\Mail\RecordatorioRetoqueMail;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
@@ -66,6 +71,7 @@ class RetoqueTest extends TestCase
     public function test_does_not_mark_reminder_when_client_has_a_future_active_booking(): void
     {
         Carbon::setTestNow('2026-11-30 10:00:00');
+        Queue::fake();
 
         $servicio = $this->crearServicio(cicloRetoqueDias: 21);
 
@@ -81,12 +87,14 @@ class RetoqueTest extends TestCase
             'estado' => CicloRetoque::ESTADO_PENDIENTE_RECORDATORIO,
         ]);
         $this->assertDatabaseCount('ciclos_retoque', 1);
+        Queue::assertNotPushed(EnviarRecordatorioRetoque::class);
     }
 
-    /** Dentro del horizonte y sin reserva futura, el ciclo se marca como RECORDADO. */
-    public function test_marks_reminder_within_horizon_without_future_booking(): void
+    /** Dentro del horizonte se encola el correo y se marca RECORDADO tras enviarlo. */
+    public function test_sends_retouch_reminder_within_horizon_without_future_booking(): void
     {
         Carbon::setTestNow('2026-11-30 10:00:00');
+        Queue::fake();
 
         $servicio = $this->crearServicio(cicloRetoqueDias: 21);
         $this->crearCita($servicio, now()->copy()->subDays(18)->setTime(11, 0), Cita::ESTADO_FINALIZADA);
@@ -94,8 +102,38 @@ class RetoqueTest extends TestCase
         Artisan::call('retouch:scan-daily');
 
         $ciclo = CicloRetoque::firstOrFail();
+        $correo = CorreoLog::firstOrFail();
+        $this->assertSame(CicloRetoque::ESTADO_PENDIENTE_RECORDATORIO, $ciclo->estado);
+        $this->assertSame('RETOQUE', $correo->tipo);
+        $this->assertSame('CICLO_RETOQUE', $correo->origen_tipo);
+        $this->assertSame($ciclo->id, $correo->origen_id);
+        $this->assertSame('PENDIENTE', $correo->estado);
+        Queue::assertPushed(EnviarRecordatorioRetoque::class, 1);
+
+        Mail::fake();
+        (new EnviarRecordatorioRetoque($correo->id, $ciclo->id))->handle();
+
+        Mail::assertSent(RecordatorioRetoqueMail::class, fn (RecordatorioRetoqueMail $mail): bool => $mail->ciclo->id === $ciclo->id);
+        $this->assertSame('ENVIADO', $correo->fresh()->estado);
+        $this->assertNotNull($correo->fresh()->enviado_en);
+        $ciclo->refresh();
         $this->assertSame(CicloRetoque::ESTADO_RECORDADO, $ciclo->estado);
         $this->assertSame('2026-12-03', $ciclo->fecha_estimada->toDateString());
+    }
+
+    public function test_retouch_reminder_is_not_enqueued_twice(): void
+    {
+        Carbon::setTestNow('2026-11-30 10:00:00');
+        Queue::fake();
+
+        $servicio = $this->crearServicio(cicloRetoqueDias: 21);
+        $this->crearCita($servicio, now()->copy()->subDays(18)->setTime(11, 0), Cita::ESTADO_FINALIZADA);
+
+        Artisan::call('retouch:scan-daily');
+        Artisan::call('retouch:scan-daily');
+
+        $this->assertDatabaseCount('correo_log', 1);
+        Queue::assertPushed(EnviarRecordatorioRetoque::class, 1);
     }
 
     /** RN-15: un servicio sin ciclo de retoque no genera proyección. */

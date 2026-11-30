@@ -7,6 +7,7 @@ use App\Models\Cita;
 use App\Models\Cliente;
 use App\Models\Configuracion;
 use App\Models\RegistroIncidente;
+use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -18,19 +19,34 @@ class CancelacionService
     {
     }
 
-    public function cancelar(string $uuid, Cliente $cliente, ?string $motivo = null): Cita
-    {
-        $cita = DB::transaction(function () use ($uuid, $cliente, $motivo): Cita {
+    /**
+     * Cancela una cita aplicando la clasificación temporal (RN-07) y ofertando
+     * el cupo liberado a la lista de espera (RF-05). `$actor` registra quién
+     * ejecuta la acción cuando no es la propia clienta (p. ej. la administración).
+     *
+     * `$estadosCancelables` acota los estados admitidos: la clienta solo puede
+     * cancelar citas pendientes o confirmadas, mientras que la administración
+     * puede cancelar cualquier cita aún no ocurrida (pendiente, confirmada o en
+     * atención). En todos los casos la cita debe tener hora futura: nunca se
+     * cancelan citas vencidas.
+     *
+     * @param  list<string>  $estadosCancelables
+     */
+    public function cancelar(
+        string $uuid,
+        Cliente $cliente,
+        ?string $motivo = null,
+        ?User $actor = null,
+        array $estadosCancelables = [Cita::ESTADO_PENDIENTE_CONFIRMACION, Cita::ESTADO_CONFIRMADA],
+    ): Cita {
+        $cita = DB::transaction(function () use ($uuid, $cliente, $motivo, $actor, $estadosCancelables): Cita {
             $cita = Cita::query()
                 ->where('uuid', $uuid)
                 ->where('cliente_id', $cliente->id)
                 ->lockForUpdate()
                 ->firstOrFail();
 
-            if (! in_array($cita->estado, [
-                Cita::ESTADO_PENDIENTE_CONFIRMACION,
-                Cita::ESTADO_CONFIRMADA,
-            ], true)) {
+            if (! in_array($cita->estado, $estadosCancelables, true)) {
                 throw new CitaNoCancelableException('Esta cita ya no se encuentra en un estado cancelable.');
             }
 
@@ -70,7 +86,7 @@ class CancelacionService
                     'entidad_ref_tipo' => 'CITA',
                     'entidad_ref_id' => $cita->id,
                     'accion_contingencia' => 'Registrar para seguimiento administrativo; el cupo queda liberado.',
-                    'usuario_id' => $cliente->usuario_id,
+                    'usuario_id' => $actor?->id ?? $cliente->usuario_id,
                     'created_at' => $canceladaEn,
                 ]);
             }

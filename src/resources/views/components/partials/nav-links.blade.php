@@ -8,6 +8,9 @@
     $navEnlaces = match (auth()->user()?->rol) {
         'ADMIN' => [
             ['label' => 'Rendimiento',   'route' => 'admin.dashboard.index',      'pattern' => 'admin.dashboard.*'],
+            ['label' => 'Agenda',        'route' => 'admin.agenda.index',          'pattern' => 'admin.agenda.*'],
+            ['label' => 'Clientas',      'route' => 'admin.clientes.index',        'pattern' => 'admin.clientes.*'],
+            ['label' => 'Lista de espera', 'route' => 'admin.lista-espera.index',  'pattern' => 'admin.lista-espera.*'],
             ['label' => 'Catálogo',      'route' => 'admin.servicios.index',       'pattern' => 'admin.servicios.*'],
             ['label' => 'Adicionales',   'route' => 'admin.adicionales.index',     'pattern' => 'admin.adicionales.*'],
             ['label' => 'Puestos',       'route' => 'admin.puestos.index',         'pattern' => 'admin.puestos.*'],
@@ -16,8 +19,6 @@
             ['label' => 'Retoques',      'route' => 'admin.retoques.index',        'pattern' => 'admin.retoques.*'],
             ['label' => 'Incidentes',    'route' => 'admin.incidentes.index',      'pattern' => 'admin.incidentes.*'],
             ['label' => 'Usuarios',      'route' => 'admin.usuarios.index',        'pattern' => 'admin.usuarios.*'],
-            ['label' => 'Configuración', 'route' => 'admin.configuraciones.index', 'pattern' => 'admin.configuraciones.*'],
-            ['label' => 'Mantenimiento', 'route' => 'admin.mantenimiento.index',   'pattern' => 'admin.mantenimiento.*'],
         ],
         'PROFESIONAL' => [
             ['label' => 'Mi agenda', 'route' => 'agenda.index', 'pattern' => 'agenda.*'],

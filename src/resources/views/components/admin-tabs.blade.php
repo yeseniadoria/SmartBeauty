@@ -3,6 +3,9 @@
 @php
     $tabs = [
         'dashboard' => ['label' => 'Rendimiento', 'ruta' => 'admin.dashboard.index'],
+        'agenda' => ['label' => 'Agenda', 'ruta' => 'admin.agenda.index'],
+        'clientes' => ['label' => 'Clientas', 'ruta' => 'admin.clientes.index'],
+        'lista-espera' => ['label' => 'Lista de espera', 'ruta' => 'admin.lista-espera.index'],
         'servicios' => ['label' => 'Catálogo', 'ruta' => 'admin.servicios.index'],
         'adicionales' => ['label' => 'Adicionales', 'ruta' => 'admin.adicionales.index'],
         'puestos' => ['label' => 'Puestos', 'ruta' => 'admin.puestos.index'],

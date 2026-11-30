@@ -1,11 +1,14 @@
 <?php
 
 use App\Http\Controllers\Admin\AdicionalController;
+use App\Http\Controllers\Admin\AgendaAdminController;
+use App\Http\Controllers\Admin\ClienteAdminController;
 use App\Http\Controllers\Admin\ConfiguracionController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ExcepcionCalendarioController;
 use App\Http\Controllers\Admin\HorarioLaboralController;
 use App\Http\Controllers\Admin\IncidenteController;
+use App\Http\Controllers\Admin\ListaEsperaAdminController;
 use App\Http\Controllers\Admin\MantenimientoController;
 use App\Http\Controllers\Admin\PuestoController;
 use App\Http\Controllers\Admin\RetoqueController;
@@ -96,6 +99,18 @@ Route::middleware(['auth', 'role:ADMIN'])
     ->group(function () {
         // Tablero de rendimiento y ocupación (RF-09)
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
+
+        // Agenda del negocio — todas las citas (RF-03/RF-04)
+        Route::get('/agenda', [AgendaAdminController::class, 'index'])->name('agenda.index');
+        Route::post('/agenda/{cita}/cancelar', [AgendaAdminController::class, 'cancelar'])->name('agenda.cancelar');
+        Route::post('/agenda/{cita}/no-show', [AgendaAdminController::class, 'noShow'])->name('agenda.no-show');
+
+        // Lista de espera global y ofertas de cupo (RF-05)
+        Route::get('/lista-espera', [ListaEsperaAdminController::class, 'index'])->name('lista-espera.index');
+
+        // Clientas — ficha e historial (RF-01/RF-06)
+        Route::get('/clientes', [ClienteAdminController::class, 'index'])->name('clientes.index');
+        Route::get('/clientes/{cliente}', [ClienteAdminController::class, 'show'])->name('clientes.show');
 
         // Catálogo de servicios
         Route::get('/servicios', [ServicioController::class, 'index'])->name('servicios.index');

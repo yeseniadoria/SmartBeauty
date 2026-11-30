@@ -2,9 +2,14 @@
 
 namespace App\Services;
 
-use App\Models\CicloRetoque;
+use App\Jobs\EnviarRecordatorioRetoque;
 use App\Models\Cita;
+use App\Models\CicloRetoque;
 use App\Models\Configuracion;
+use App\Models\CorreoLog;
+use App\Models\RegistroIncidente;
+use Illuminate\Support\Str;
+use Throwable;
 
 /**
  * Proyección determinista de ciclos de retoque y fidelización — RF-06.
@@ -69,10 +74,11 @@ class RetoqueService
     }
 
     /**
-     * Marca como `RECORDADO` los ciclos dentro del horizonte cuyo cliente no
-     * tenga reserva futura activa (RN-16/RN-17). Devuelve cuántos marcó.
+     * Programa un correo para ciclos dentro del horizonte cuyo cliente no tenga
+     * reserva futura activa (RN-16/RN-17). El job marcará el ciclo como
+     * `RECORDADO` solo después de enviar el correo.
      */
-    public function marcarRecordatorios(): int
+    public function programarRecordatorios(): int
     {
         $hoy = now()->startOfDay();
         $horizonte = $this->horizonteEnDiasCorridos(
@@ -80,23 +86,89 @@ class RetoqueService
         );
 
         $ciclos = CicloRetoque::query()
+            ->with('cliente.usuario')
             ->where('estado', CicloRetoque::ESTADO_PENDIENTE_RECORDATORIO)
             ->whereDate('fecha_estimada', '>=', $hoy->toDateString())
             ->whereDate('fecha_estimada', '<=', $hoy->copy()->addDays($horizonte)->toDateString())
             ->get();
 
-        $marcados = 0;
+        $programados = 0;
 
         foreach ($ciclos as $ciclo) {
-            if ($this->tieneReservaFuturaActiva($ciclo)) {
+            if (
+                $this->tieneReservaFuturaActiva($ciclo)
+                || $this->yaProgramado($ciclo)
+            ) {
                 continue;
             }
 
-            $ciclo->update(['estado' => CicloRetoque::ESTADO_RECORDADO]);
-            $marcados++;
+            $destinatario = $ciclo->cliente?->usuario?->email;
+
+            if (! $destinatario) {
+                $this->registrarFalla($ciclo, 'El ciclo de retoque no tiene un correo destinatario.');
+
+                continue;
+            }
+
+            $correo = null;
+
+            try {
+                $correo = CorreoLog::create([
+                    'uuid_firma' => (string) Str::uuid(),
+                    'tipo' => 'RETOQUE',
+                    'destinatario' => $destinatario,
+                    'origen_tipo' => 'CICLO_RETOQUE',
+                    'origen_id' => $ciclo->id,
+                    'estado' => 'PENDIENTE',
+                    'intentos' => 0,
+                ]);
+
+                EnviarRecordatorioRetoque::dispatch($correo->id, $ciclo->id);
+                $programados++;
+            } catch (Throwable $exception) {
+                report($exception);
+
+                $correo?->update([
+                    'estado' => 'FALLIDO',
+                    'error_msg' => mb_substr($exception->getMessage(), 0, 255),
+                ]);
+
+                $this->registrarFalla($ciclo, $exception->getMessage());
+            }
         }
 
-        return $marcados;
+        return $programados;
+    }
+
+    private function yaProgramado(CicloRetoque $ciclo): bool
+    {
+        return CorreoLog::query()
+            ->where('tipo', 'RETOQUE')
+            ->where('origen_tipo', 'CICLO_RETOQUE')
+            ->where('origen_id', $ciclo->id)
+            ->whereIn('estado', ['PENDIENTE', 'REINTENTANDO', 'ENVIADO'])
+            ->exists();
+    }
+
+    private function registrarFalla(CicloRetoque $ciclo, string $detalle): void
+    {
+        try {
+            RegistroIncidente::create([
+                'tipo' => 'FALLA_CORREO',
+                'severidad' => 'Media',
+                'descripcion' => mb_substr(
+                    'No se pudo programar el recordatorio de retoque '.$ciclo->id.': '.$detalle,
+                    0,
+                    500,
+                ),
+                'entidad_ref_tipo' => 'CICLO_RETOQUE',
+                'entidad_ref_id' => $ciclo->id,
+                'accion_contingencia' => 'Contactar manualmente a la clienta para sugerir que agende su retoque.',
+                'created_at' => now(),
+            ]);
+        } catch (Throwable $exception) {
+            report($exception);
+        }
     }
 
     /**

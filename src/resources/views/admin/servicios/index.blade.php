@@ -13,8 +13,6 @@
         <p class="text-sm text-slate-500">Administra servicios, precios, duraciones y parámetros operativos.</p>
     </div>
 
-    <x-admin-tabs activa="servicios" />
-
     @if ($errors->any())
         <div class="mb-6 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
             <ul class="list-disc space-y-0.5 pl-4">

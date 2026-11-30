@@ -17,8 +17,6 @@
         <p class="text-sm text-slate-500">Cierres, feriados y aperturas extraordinarias que modifican la disponibilidad (RN-22).</p>
     </div>
 
-    <x-admin-tabs activa="excepciones" />
-
     <details class="mb-6 rounded-xl border border-slate-200 bg-white shadow-sm" @if ($errors->any()) open @endif>
         <summary class="cursor-pointer select-none px-5 py-4 font-semibold text-slate-900">Registrar excepción de calendario</summary>
 

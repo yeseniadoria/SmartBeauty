@@ -16,8 +16,6 @@
         </p>
     </div>
 
-    <x-admin-tabs activa="dashboard" />
-
     <form method="GET" action="{{ route('admin.dashboard.index') }}"
           class="mb-6 flex flex-wrap items-end gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
         <label class="flex flex-col gap-1 text-xs font-semibold uppercase tracking-wide text-slate-500">

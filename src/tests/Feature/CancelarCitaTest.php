@@ -146,6 +146,21 @@ class CancelarCitaTest extends TestCase
         $this->assertDatabaseCount('registro_incidentes', 0);
     }
 
+    public function test_client_cannot_cancel_a_cita_whose_time_already_passed(): void
+    {
+        Carbon::setTestNow('2026-11-30 10:00:00');
+        $cita = $this->crearCita(now()->copy()->subHour());
+
+        $this->cancelar($cita)->assertSessionHasErrors('cita');
+
+        $this->assertDatabaseHas('citas', [
+            'id' => $cita->id,
+            'estado' => Cita::ESTADO_PENDIENTE_CONFIRMACION,
+            'cancelada_en' => null,
+        ]);
+        $this->assertDatabaseCount('registro_incidentes', 0);
+    }
+
     public function test_repeated_late_cancellation_does_not_duplicate_incidents(): void
     {
         Carbon::setTestNow('2026-11-30 10:00:00');

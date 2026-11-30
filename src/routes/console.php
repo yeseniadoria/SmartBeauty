@@ -13,7 +13,7 @@ Schedule::command('waitlist:expire-offers')
     ->everyMinute()
     ->withoutOverlapping();
 
-// RF-06: proyecta los ciclos de retoque y marca los recordatorios del horizonte (cron diario).
+// RF-06: proyecta ciclos y encola los correos de retoque dentro del horizonte (cron diario).
 Schedule::command('retouch:scan-daily')
     ->dailyAt('07:00')
     ->withoutOverlapping();

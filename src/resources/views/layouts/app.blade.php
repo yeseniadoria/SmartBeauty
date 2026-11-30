@@ -11,20 +11,22 @@
 <div class="min-h-full">
     <header class="border-b border-slate-200 bg-white">
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-            <a href="{{ route('panel') }}" class="flex items-center gap-2">
-                <span class="grid h-9 w-9 place-items-center rounded-lg bg-pink-600 font-bold text-white">S</span>
-                <span class="leading-tight">
-                    <span class="block font-semibold text-slate-900">SmartBeauty</span>
-                    <span class="block text-xs text-slate-500">Lina Diosa Nails</span>
-                </span>
-            </a>
+            <div class="flex items-center gap-3">
+                @auth
+                    <x-main-nav />
+                @endauth
 
-            <x-main-nav />
+                <a href="{{ route('panel') }}" class="flex items-center gap-2">
+                    <span class="grid h-9 w-9 place-items-center rounded-lg bg-pink-600 font-bold text-white">S</span>
+                    <span class="leading-tight">
+                        <span class="block font-semibold text-slate-900">SmartBeauty</span>
+                        <span class="block text-xs text-slate-500">Lina Diosa Nails</span>
+                    </span>
+                </a>
+            </div>
 
             <div class="flex items-center gap-3">
                 @auth
-                    <x-mobile-nav />
-
                     <details class="relative">
                         <summary class="flex cursor-pointer list-none items-center gap-2 outline-none">
                             <span class="hidden text-right sm:block">
@@ -40,6 +42,17 @@
                                 <p class="text-sm font-medium text-slate-900">{{ auth()->user()->nombre }}</p>
                                 <p class="text-xs text-slate-500">{{ auth()->user()->rol }}</p>
                             </div>
+                            @if (auth()->user()->esAdmin())
+                                <a href="{{ route('admin.configuraciones.index') }}"
+                                   class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">
+                                    Configuración
+                                </a>
+                                <a href="{{ route('admin.mantenimiento.index') }}"
+                                   class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">
+                                    Mantenimiento
+                                </a>
+                                <div class="my-1 border-t border-slate-100"></div>
+                            @endif
                             @if (Route::has('perfil.edit') && auth()->user()->esProfesional())
                                 <a href="{{ route('perfil.edit') }}"
                                    class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">

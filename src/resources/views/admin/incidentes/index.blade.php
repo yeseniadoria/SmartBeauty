@@ -27,8 +27,6 @@
         </p>
     </div>
 
-    <x-admin-tabs activa="incidentes" />
-
     <div class="mb-4 flex flex-wrap items-center gap-2">
         <a href="{{ route('admin.incidentes.index') }}"
            class="rounded-md border px-3 py-1.5 text-xs font-semibold {{ $severidad === null ? 'border-pink-300 bg-pink-50 text-pink-700' : 'border-slate-300 text-slate-600 hover:bg-slate-50' }}">

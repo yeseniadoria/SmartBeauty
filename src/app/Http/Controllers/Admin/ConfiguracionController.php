@@ -70,7 +70,7 @@ class ConfiguracionController extends Controller
                 'tipo'    => 'integer',
                 'default' => '3',
                 'unidad'  => 'días',
-                'ayuda'   => 'Días hábiles de anticipación para marcar clientas a punto de retoque.',
+                'ayuda'   => 'Días hábiles de anticipación para enviar un correo a clientas próximas a su retoque.',
             ],
             [
                 'clave'   => 'BUSINESS_DAYS_PER_WEEK',

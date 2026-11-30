@@ -38,6 +38,19 @@ class Cita extends Model
         self::ESTADO_NO_SHOW,
     ];
 
+    /**
+     * Estados cancelables por la administración: cualquier cita que todavía no
+     * ha ocurrido, sin importar su estado (pendiente, confirmada o en atención).
+     * La cita igualmente debe tener hora futura (nunca se cancelan citas vencidas).
+     *
+     * @var list<string>
+     */
+    public const ESTADOS_CANCELABLES_ADMIN = [
+        self::ESTADO_PENDIENTE_CONFIRMACION,
+        self::ESTADO_CONFIRMADA,
+        self::ESTADO_EN_ATENCION,
+    ];
+
     protected $fillable = [
         'uuid',
         'cliente_id',
