@@ -3,6 +3,7 @@
 #       bandeja de correo (Mailpit) → http://localhost:8025
 services:
   app:
+    image: smartbeauty_php:latest
     build:
       context: .
       dockerfile: docker/php/Dockerfile
@@ -22,9 +23,7 @@ services:
 
   # Ejecuta el scheduler de Laravel cada minuto (lista de espera, recordatorios, retoques)
   scheduler:
-    build:
-      context: .
-      dockerfile: docker/php/Dockerfile
+    image: smartbeauty_php:latest
     container_name: smartbeauty_scheduler
     working_dir: /var/www/html
     command: php artisan schedule:work
@@ -40,9 +39,7 @@ services:
 
   # Procesa los correos transaccionales con reintentos.
   queue:
-    build:
-      context: .
-      dockerfile: docker/php/Dockerfile
+    image: smartbeauty_php:latest
     container_name: smartbeauty_queue
     working_dir: /var/www/html
     command: php artisan queue:work database --sleep=3 --tries=3 --timeout=30
