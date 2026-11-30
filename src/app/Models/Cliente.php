@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Crypt;
 
 class Cliente extends Model
 {
@@ -35,6 +36,24 @@ class Cliente extends Model
     public function ciclosRetoque(): HasMany
     {
         return $this->hasMany(CicloRetoque::class, 'cliente_id');
+    }
+
+    /**
+     * Guarda el teléfono cifrado en reposo y su hash para unicidad (RNF-05).
+     */
+    public function asignarTelefonoDesdeTexto(?string $telefono): void
+    {
+        $normalizado = preg_replace('/\D/', '', (string) $telefono);
+
+        if ($normalizado === '') {
+            $this->telefono_cifrado = null;
+            $this->telefono_hash = null;
+
+            return;
+        }
+
+        $this->telefono_hash = hash('sha256', $normalizado);
+        $this->telefono_cifrado = Crypt::encryptString($normalizado);
     }
 
     /**
