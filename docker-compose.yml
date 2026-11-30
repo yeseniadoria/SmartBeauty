@@ -27,6 +27,7 @@ services:
   scheduler:
     image: smartbeauty_php:latest
     container_name: smartbeauty_scheduler
+    restart: unless-stopped
     working_dir: /var/www/html
     command: php artisan schedule:work
     volumes:
@@ -43,6 +44,7 @@ services:
   queue:
     image: smartbeauty_php:latest
     container_name: smartbeauty_queue
+    restart: unless-stopped
     working_dir: /var/www/html
     command: php artisan queue:work database --sleep=3 --tries=3 --timeout=30
     volumes:
