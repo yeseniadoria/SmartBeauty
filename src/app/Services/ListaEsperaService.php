@@ -201,7 +201,7 @@ class ListaEsperaService
             $procesadas++;
 
             if (! $this->ofertarCupo($cita->fresh())) {
-                $this->reeofertarAlPrimero($cita->fresh());
+                $this->reofertarAlPrimero($cita->fresh());
             }
         }
 
