@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\ServicioController;
 use App\Http\Controllers\Agenda\AceptarOfertaEsperaController;
 use App\Http\Controllers\Agenda\AceptarOfertaPublicaController;
 use App\Http\Controllers\Agenda\CancelarCitaController;
+use App\Http\Controllers\Agenda\CancelarCitaPublicaController;
 use App\Http\Controllers\Agenda\ConfirmarCitaController;
 use App\Http\Controllers\Agenda\DisponibilidadController;
 use App\Http\Controllers\Agenda\InscribirListaEsperaController;
@@ -33,6 +34,11 @@ Route::redirect('/', '/panel');
 Route::get('/c/{uuid}', ConfirmarCitaController::class)
     ->middleware('signed')
     ->name('citas.confirmar');
+
+// Cancelación pública de un solo clic desde el enlace firmado del correo (RF-07 · RN-18).
+Route::get('/c/{uuid}/cancelar', CancelarCitaPublicaController::class)
+    ->middleware('signed')
+    ->name('citas.cancelar.publico');
 
 // Aceptación pública del cupo de lista de espera mediante enlace firmado (RF-05 · RN-18).
 Route::get('/oe/{uuid}', AceptarOfertaPublicaController::class)

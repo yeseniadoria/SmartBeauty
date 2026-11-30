@@ -17,3 +17,8 @@ Schedule::command('waitlist:expire-offers')
 Schedule::command('retouch:scan-daily')
     ->dailyAt('07:00')
     ->withoutOverlapping();
+
+// RF-07: envía el recordatorio 24 h antes de cada cita confirmada (cron diario).
+Schedule::command('citas:send-reminders')
+    ->dailyAt('08:00')
+    ->withoutOverlapping();
