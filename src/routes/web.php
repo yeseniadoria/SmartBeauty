@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdicionalController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\IncidenteController;
 use App\Http\Controllers\Admin\PuestoController;
 use App\Http\Controllers\Admin\RetoqueController;
@@ -68,6 +69,9 @@ Route::middleware(['auth', 'role:ADMIN'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
+        // Tablero de rendimiento y ocupación (RF-09)
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
+
         // Catálogo de servicios
         Route::get('/servicios', [ServicioController::class, 'index'])->name('servicios.index');
         Route::post('/servicios', [ServicioController::class, 'store'])->name('servicios.store');

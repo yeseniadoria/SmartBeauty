@@ -2,6 +2,7 @@
 
 @php
     $tabs = [
+        'dashboard' => ['label' => 'Rendimiento', 'ruta' => 'admin.dashboard.index'],
         'servicios' => ['label' => 'Catálogo', 'ruta' => 'admin.servicios.index'],
         'adicionales' => ['label' => 'Adicionales', 'ruta' => 'admin.adicionales.index'],
         'puestos' => ['label' => 'Puestos', 'ruta' => 'admin.puestos.index'],

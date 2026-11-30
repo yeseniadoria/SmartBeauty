@@ -32,6 +32,9 @@
 
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         @if ($usuario->rol === 'ADMIN')
+            <x-panel-card titulo="Rendimiento y ocupación" ruta="admin.dashboard.index">
+                Ocupación efectiva, tasa de inasistencia e ingresos recuperados por rango de fechas.
+            </x-panel-card>
             <x-panel-card titulo="Catálogo de servicios" ruta="admin.servicios.index">
                 Servicios, precios, duraciones y adicionales (niveles de diseño, retiros).
             </x-panel-card>
