@@ -1,16 +1,19 @@
 <?php
 
 use App\Http\Controllers\Admin\AdicionalController;
+use App\Http\Controllers\Admin\ConfiguracionController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ExcepcionCalendarioController;
 use App\Http\Controllers\Admin\HorarioLaboralController;
 use App\Http\Controllers\Admin\IncidenteController;
+use App\Http\Controllers\Admin\MantenimientoController;
 use App\Http\Controllers\Admin\PuestoController;
 use App\Http\Controllers\Admin\RetoqueController;
 use App\Http\Controllers\Admin\ServicioController;
 use App\Http\Controllers\Admin\UsuarioController;
 use App\Http\Controllers\Agenda\AceptarOfertaEsperaController;
 use App\Http\Controllers\Agenda\AceptarOfertaPublicaController;
+use App\Http\Controllers\Agenda\AtencionController;
 use App\Http\Controllers\Agenda\CancelarCitaController;
 use App\Http\Controllers\Agenda\CancelarCitaPublicaController;
 use App\Http\Controllers\Agenda\ConfirmarCitaController;
@@ -141,6 +144,13 @@ Route::middleware(['auth', 'role:ADMIN'])
         Route::put('/usuarios/{usuario}', [UsuarioController::class, 'update'])->name('usuarios.update');
         Route::patch('/usuarios/{usuario}/deshabilitar', [UsuarioController::class, 'deshabilitar'])->name('usuarios.deshabilitar');
         Route::patch('/usuarios/{usuario}/habilitar', [UsuarioController::class, 'habilitar'])->name('usuarios.habilitar');
+
+        // Configuración del sistema (parámetros clave-valor)
+        Route::get('/configuracion', [ConfiguracionController::class, 'index'])->name('configuraciones.index');
+        Route::put('/configuracion', [ConfiguracionController::class, 'update'])->name('configuraciones.update');
+
+        // Mantenimiento y estado del sistema
+        Route::get('/mantenimiento', [MantenimientoController::class, 'index'])->name('mantenimiento.index');
     });
 
 // Cliente — motor de reservas (RF-03)
@@ -164,6 +174,13 @@ Route::middleware(['auth', 'role:CLIENTE'])->group(function () {
 // Profesional — agenda propia (RF-03)
 Route::middleware(['auth', 'role:PROFESIONAL,ADMIN'])->group(function () {
     Route::get('/mi-agenda', [MiAgendaController::class, 'index'])->name('agenda.index');
+});
+
+// Profesional — máquina de estados de la atención (RF-03/RF-04, SPECS §7/§8)
+Route::middleware(['auth', 'role:PROFESIONAL'])->group(function () {
+    Route::post('/atenciones/{cita}/iniciar', [AtencionController::class, 'iniciar'])->name('atenciones.iniciar');
+    Route::post('/atenciones/{cita}/finalizar', [AtencionController::class, 'finalizar'])->name('atenciones.finalizar');
+    Route::post('/atenciones/{cita}/no-show', [AtencionController::class, 'noShow'])->name('atenciones.no-show');
 });
 
 // Profesional — perfil propio, color de agenda (RF-01)

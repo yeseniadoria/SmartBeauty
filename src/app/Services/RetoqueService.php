@@ -29,20 +29,43 @@ class RetoqueService
         $creados = 0;
 
         foreach ($citas as $cita) {
-            $diasVidaUtil = (int) $cita->servicio->ciclo_retoque_dias;
-
-            CicloRetoque::create([
-                'cliente_id' => $cita->cliente_id,
-                'cita_id' => $cita->id,
-                'servicio_id' => $cita->servicio_id,
-                'fecha_estimada' => $cita->fecha_fin->copy()->addDays($diasVidaUtil)->toDateString(),
-                'estado' => CicloRetoque::ESTADO_PENDIENTE_RECORDATORIO,
-            ]);
-
-            $creados++;
+            if ($this->registrarCicloSiCorresponde($cita) !== null) {
+                $creados++;
+            }
         }
 
         return $creados;
+    }
+
+    /**
+     * Crea el ciclo de retoque de una cita finalizada si su servicio define un
+     * ciclo (RN-15) y todavía no existe. Devuelve el ciclo creado o `null`.
+     */
+    public function registrarCicloSiCorresponde(Cita $cita): ?CicloRetoque
+    {
+        if ($cita->estado !== Cita::ESTADO_FINALIZADA) {
+            return null;
+        }
+
+        $cita->loadMissing('servicio');
+
+        if ($cita->servicio === null || $cita->servicio->ciclo_retoque_dias === null) {
+            return null;
+        }
+
+        if ($cita->cicloRetoque()->exists()) {
+            return null;
+        }
+
+        $diasVidaUtil = (int) $cita->servicio->ciclo_retoque_dias;
+
+        return CicloRetoque::create([
+            'cliente_id' => $cita->cliente_id,
+            'cita_id' => $cita->id,
+            'servicio_id' => $cita->servicio_id,
+            'fecha_estimada' => $cita->fecha_fin->copy()->addDays($diasVidaUtil)->toDateString(),
+            'estado' => CicloRetoque::ESTADO_PENDIENTE_RECORDATORIO,
+        ]);
     }
 
     /**
@@ -52,7 +75,9 @@ class RetoqueService
     public function marcarRecordatorios(): int
     {
         $hoy = now()->startOfDay();
-        $horizonte = max(0, (int) Configuracion::obtener('RETOUCH_ALERT_HORIZON_DAYS', 3));
+        $horizonte = $this->horizonteEnDiasCorridos(
+            max(0, (int) Configuracion::obtener('RETOUCH_ALERT_HORIZON_DAYS', 3)),
+        );
 
         $ciclos = CicloRetoque::query()
             ->where('estado', CicloRetoque::ESTADO_PENDIENTE_RECORDATORIO)
@@ -72,6 +97,19 @@ class RetoqueService
         }
 
         return $marcados;
+    }
+
+    /**
+     * RN-16: el horizonte de alerta se expresa en "días hábiles" sobre el
+     * calendario de atención. Como el salón opera `BUSINESS_DAYS_PER_WEEK` días
+     * por semana, se traduce a días corridos; cuando opera los 7 días es una
+     * identidad (no se excluyen sábados ni domingos).
+     */
+    private function horizonteEnDiasCorridos(int $diasHabiles): int
+    {
+        $diasPorSemana = min(7, max(1, (int) Configuracion::obtener('BUSINESS_DAYS_PER_WEEK', 7)));
+
+        return (int) ceil($diasHabiles * 7 / $diasPorSemana);
     }
 
     /** RN-17: existe una cita futura pendiente o confirmada de esa clienta para ese servicio. */

@@ -23,6 +23,8 @@
 
             <div class="flex items-center gap-3">
                 @auth
+                    <x-mobile-nav />
+
                     <details class="relative">
                         <summary class="flex cursor-pointer list-none items-center gap-2 outline-none">
                             <span class="hidden text-right sm:block">
@@ -108,21 +110,24 @@
             });
         }
 
-        // Cerrar el menú de usuario al hacer clic fuera de él
-        const userMenu = document.querySelector('header details');
+        // Cerrar los menús del encabezado (navegación móvil y usuario) al hacer clic fuera
+        const menus = document.querySelectorAll('header details');
 
-        if (userMenu) {
+        if (menus.length > 0) {
             document.addEventListener('click', (event) => {
-                if (!userMenu.open) return;
-                if (userMenu.contains(event.target)) return;
-
-                userMenu.open = false;
+                menus.forEach((menu) => {
+                    if (menu.open && !menu.contains(event.target)) {
+                        menu.open = false;
+                    }
+                });
             });
 
             document.addEventListener('keydown', (event) => {
-                if (event.key === 'Escape' && userMenu.open) {
-                    userMenu.open = false;
-                }
+                if (event.key !== 'Escape') return;
+
+                menus.forEach((menu) => {
+                    menu.open = false;
+                });
             });
         }
     })();

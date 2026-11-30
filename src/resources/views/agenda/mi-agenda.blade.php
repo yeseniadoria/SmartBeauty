@@ -26,6 +26,12 @@
         </p>
     </div>
 
+    @if ($errors->has('atencion'))
+        <div role="alert" class="mb-6 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            {{ $errors->first('atencion') }}
+        </div>
+    @endif
+
     <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
         <table class="min-w-full divide-y divide-slate-100 text-sm">
             <thead>
@@ -35,6 +41,7 @@
                     <th class="px-4 py-3 font-semibold">Servicio</th>
                     <th class="px-4 py-3 font-semibold">Puesto</th>
                     <th class="px-4 py-3 font-semibold">Estado</th>
+                    <th class="px-4 py-3 font-semibold">Acciones</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
@@ -62,10 +69,56 @@
                                 {{ $estado[0] }}
                             </span>
                         </td>
+                        <td class="px-4 py-3">
+                            @php
+                                $puedeIniciar = $cita->estado === \App\Models\Cita::ESTADO_CONFIRMADA;
+                                $puedeFinalizar = $cita->estado === \App\Models\Cita::ESTADO_EN_ATENCION;
+                                $puedeNoShow = in_array($cita->estado, [
+                                    \App\Models\Cita::ESTADO_PENDIENTE_CONFIRMACION,
+                                    \App\Models\Cita::ESTADO_CONFIRMADA,
+                                ], true);
+                            @endphp
+                            <div class="flex flex-wrap items-center gap-2">
+                                @if ($puedeIniciar)
+                                    <form method="POST" action="{{ route('atenciones.iniciar', $cita) }}">
+                                        @csrf
+                                        <button type="submit"
+                                                class="rounded-md bg-sky-600 px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-sky-700">
+                                            Iniciar
+                                        </button>
+                                    </form>
+                                @endif
+
+                                @if ($puedeFinalizar)
+                                    <form method="POST" action="{{ route('atenciones.finalizar', $cita) }}">
+                                        @csrf
+                                        <button type="submit"
+                                                class="rounded-md bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-emerald-700">
+                                            Finalizar
+                                        </button>
+                                    </form>
+                                @endif
+
+                                @if ($puedeNoShow)
+                                    <form method="POST" action="{{ route('atenciones.no-show', $cita) }}"
+                                          onsubmit="return confirm('¿Confirmas que la clienta no se presentó?')">
+                                        @csrf
+                                        <button type="submit"
+                                                class="rounded-md border border-red-200 px-2.5 py-1 text-xs font-semibold text-red-700 transition hover:bg-red-50">
+                                            No asistió
+                                        </button>
+                                    </form>
+                                @endif
+
+                                @unless ($puedeIniciar || $puedeFinalizar || $puedeNoShow)
+                                    <span class="text-xs text-slate-400">—</span>
+                                @endunless
+                            </div>
+                        </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="px-4 py-10 text-center text-slate-500">
+                        <td colspan="6" class="px-4 py-10 text-center text-slate-500">
                             No tienes bloques asignados próximos.
                         </td>
                     </tr>
@@ -75,6 +128,6 @@
     </div>
 
     <p class="mt-4 text-xs text-slate-400">
-        Las transiciones de estado (iniciar, finalizar, no-show) se habilitan en la iteración de la máquina de estados de la cita.
+        Registra el avance de cada bloque: inicia la atención, finalízala al terminar o marca la inasistencia. Al finalizar, se proyecta el ciclo de retoque del servicio.
     </p>
 @endsection
