@@ -2,11 +2,6 @@
 
 @section('title', 'Mis citas')
 
-@section('nav')
-    <a href="{{ route('reservar.index') }}" class="rounded-md px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">Reservar</a>
-    <a href="{{ route('mis-citas.index') }}" class="rounded-md bg-slate-100 px-3 py-1.5 text-sm font-medium text-slate-900">Mis citas</a>
-    <a href="{{ route('lista-espera.index') }}" class="rounded-md px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">Lista de espera</a>
-@endsection
 
 @section('content')
     @php

@@ -2,12 +2,6 @@
 
 @section('title', 'Mi agenda')
 
-@section('nav')
-    <a href="{{ route('agenda.index') }}" class="rounded-md bg-slate-100 px-3 py-1.5 text-sm font-medium text-slate-900">Mi agenda</a>
-    @if (Route::has('perfil.edit') && auth()->user()?->esProfesional())
-        <a href="{{ route('perfil.edit') }}" class="rounded-md px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">Mi perfil</a>
-    @endif
-@endsection
 
 @section('content')
     @php

@@ -2,12 +2,6 @@
 
 @section('title', 'Rendimiento y ocupación')
 
-@section('nav')
-    <a href="{{ route('admin.dashboard.index') }}" class="rounded-md bg-slate-100 px-3 py-1.5 text-sm font-medium text-slate-900">Rendimiento</a>
-    <a href="{{ route('admin.servicios.index') }}" class="rounded-md px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">Catálogo</a>
-    <a href="{{ route('admin.puestos.index') }}" class="rounded-md px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">Puestos</a>
-    <a href="{{ route('admin.incidentes.index') }}" class="rounded-md px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">Incidentes</a>
-@endsection
 
 @section('content')
     @php

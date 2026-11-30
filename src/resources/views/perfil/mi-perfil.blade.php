@@ -2,10 +2,6 @@
 
 @section('title', 'Mi perfil')
 
-@section('nav')
-    <a href="{{ route('agenda.index') }}" class="rounded-md px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">Mi agenda</a>
-    <a href="{{ route('perfil.edit') }}" class="rounded-md bg-slate-100 px-3 py-1.5 text-sm font-medium text-slate-900">Mi perfil</a>
-@endsection
 
 @section('content')
     <div class="mb-6">

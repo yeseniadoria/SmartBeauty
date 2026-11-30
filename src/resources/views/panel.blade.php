@@ -2,14 +2,6 @@
 
 @section('title', 'Panel')
 
-@section('nav')
-    @if (Route::has('admin.servicios.index'))
-        <a href="{{ route('admin.servicios.index') }}" class="rounded-md px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">Catálogo</a>
-    @endif
-    @if (Route::has('admin.puestos.index'))
-        <a href="{{ route('admin.puestos.index') }}" class="rounded-md px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">Puestos</a>
-    @endif
-@endsection
 
 @section('content')
     @php

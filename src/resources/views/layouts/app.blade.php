@@ -19,23 +19,44 @@
                 </span>
             </a>
 
-            <nav class="hidden items-center gap-1 md:flex">
-                @yield('nav')
-            </nav>
+            <x-main-nav />
 
             <div class="flex items-center gap-3">
                 @auth
-                    <div class="hidden text-right sm:block">
-                        <span class="block text-sm font-medium text-slate-900">{{ auth()->user()->nombre }}</span>
-                        <span class="block text-xs text-slate-500">{{ auth()->user()->rol }}</span>
-                    </div>
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit"
-                                class="rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50">
-                            Salir
-                        </button>
-                    </form>
+                    <details class="relative">
+                        <summary class="flex cursor-pointer list-none items-center gap-2 outline-none">
+                            <span class="hidden text-right sm:block">
+                                <span class="block text-sm font-medium text-slate-900">{{ auth()->user()->nombre }}</span>
+                                <span class="block text-xs text-slate-500">{{ auth()->user()->rol }}</span>
+                            </span>
+                            <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-pink-100 text-sm font-semibold text-pink-700">
+                                {{ mb_substr(auth()->user()->nombre, 0, 1) }}
+                            </span>
+                        </summary>
+                        <div class="absolute right-0 z-10 mt-2 w-52 overflow-hidden rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
+                            <div class="border-b border-slate-100 px-4 py-2 sm:hidden">
+                                <p class="text-sm font-medium text-slate-900">{{ auth()->user()->nombre }}</p>
+                                <p class="text-xs text-slate-500">{{ auth()->user()->rol }}</p>
+                            </div>
+                            @if (Route::has('perfil.edit') && auth()->user()->esProfesional())
+                                <a href="{{ route('perfil.edit') }}"
+                                   class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">
+                                    Mi perfil
+                                </a>
+                            @endif
+                            <a href="{{ route('perfil.contrasena.edit') }}"
+                               class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">
+                                Cambiar contraseña
+                            </a>
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit"
+                                        class="block w-full px-4 py-2 text-left text-sm text-slate-700 hover:bg-slate-50">
+                                    Salir
+                                </button>
+                            </form>
+                        </div>
+                    </details>
                 @endauth
             </div>
         </div>
@@ -72,20 +93,38 @@
     (() => {
         const backLink = document.querySelector('[data-history-back]');
 
-        if (!backLink) return;
+        if (backLink) {
+            backLink.addEventListener('click', (event) => {
+                if (!document.referrer || window.history.length < 2) return;
 
-        backLink.addEventListener('click', (event) => {
-            if (!document.referrer || window.history.length < 2) return;
+                try {
+                    if (new URL(document.referrer).origin !== window.location.origin) return;
+                } catch {
+                    return;
+                }
 
-            try {
-                if (new URL(document.referrer).origin !== window.location.origin) return;
-            } catch {
-                return;
-            }
+                event.preventDefault();
+                window.history.back();
+            });
+        }
 
-            event.preventDefault();
-            window.history.back();
-        });
+        // Cerrar el menú de usuario al hacer clic fuera de él
+        const userMenu = document.querySelector('header details');
+
+        if (userMenu) {
+            document.addEventListener('click', (event) => {
+                if (!userMenu.open) return;
+                if (userMenu.contains(event.target)) return;
+
+                userMenu.open = false;
+            });
+
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && userMenu.open) {
+                    userMenu.open = false;
+                }
+            });
+        }
     })();
 </script>
 </body>
