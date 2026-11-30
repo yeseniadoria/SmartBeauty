@@ -24,7 +24,10 @@ use App\Http\Controllers\Agenda\ReenviarConfirmacionCitaController;
 use App\Http\Controllers\Agenda\ReservaController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegistroController;
+use App\Http\Controllers\Auth\RestablecerContrasenaController;
+use App\Http\Controllers\Auth\SolicitarRestablecimientoController;
 use App\Http\Controllers\PanelController;
+use App\Http\Controllers\Perfil\CambiarContrasenaController;
 use App\Http\Controllers\Perfil\MiPerfilController;
 use Illuminate\Support\Facades\Route;
 
@@ -64,6 +67,14 @@ Route::middleware('guest')->group(function () {
     Route::post('/register', [RegistroController::class, 'store'])
         ->middleware('throttle:5,1')
         ->name('registro.store');
+
+    // Recuperación de contraseña por correo
+    Route::get('/forgot-password', [SolicitarRestablecimientoController::class, 'create'])->name('password.request');
+    Route::post('/forgot-password', [SolicitarRestablecimientoController::class, 'store'])
+        ->middleware('throttle:5,1')
+        ->name('password.email');
+    Route::get('/reset-password/{id}', [RestablecerContrasenaController::class, 'show'])->name('password.reset');
+    Route::post('/reset-password/{id}', [RestablecerContrasenaController::class, 'update'])->name('password.update');
 });
 
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
@@ -159,4 +170,10 @@ Route::middleware(['auth', 'role:PROFESIONAL,ADMIN'])->group(function () {
 Route::middleware(['auth', 'role:PROFESIONAL'])->group(function () {
     Route::get('/mi-perfil', [MiPerfilController::class, 'edit'])->name('perfil.edit');
     Route::put('/mi-perfil', [MiPerfilController::class, 'update'])->name('perfil.update');
+});
+
+// Todos los usuarios autenticados — cambio de contraseña propio
+Route::middleware(['auth'])->group(function () {
+    Route::get('/cambiar-contrasena', [CambiarContrasenaController::class, 'edit'])->name('perfil.contrasena.edit');
+    Route::put('/cambiar-contrasena', [CambiarContrasenaController::class, 'update'])->name('perfil.contrasena.update');
 });

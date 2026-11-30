@@ -15,6 +15,12 @@
     </div>
 
     <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        @if (session('status'))
+            <div class="mb-4 rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+                {{ session('status') }}
+            </div>
+        @endif
+
         @if ($errors->any())
             <div class="mb-4 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                 {{ $errors->first() }}
@@ -37,11 +43,16 @@
                        class="block w-full rounded-md border border-slate-300 px-3 py-2 text-sm shadow-sm outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-200">
             </div>
 
-            <label class="flex items-center gap-2 text-sm text-slate-600">
-                <input type="checkbox" name="remember" value="1"
-                       class="h-4 w-4 rounded border-slate-300 text-pink-600 focus:ring-pink-500">
-                Mantener sesión iniciada
-            </label>
+            <div class="flex items-center justify-between">
+                <label class="flex items-center gap-2 text-sm text-slate-600">
+                    <input type="checkbox" name="remember" value="1"
+                           class="h-4 w-4 rounded border-slate-300 text-pink-600 focus:ring-pink-500">
+                    Mantener sesión iniciada
+                </label>
+                <a href="{{ route('password.request') }}" class="text-sm font-medium text-pink-700 hover:underline">
+                    ¿Olvidaste tu contraseña?
+                </a>
+            </div>
 
             <button type="submit"
                     class="w-full rounded-md bg-pink-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-pink-700 focus:outline-none focus:ring-2 focus:ring-pink-300">
