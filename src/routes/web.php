@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdicionalController;
+use App\Http\Controllers\Admin\IncidenteController;
 use App\Http\Controllers\Admin\PuestoController;
 use App\Http\Controllers\Admin\RetoqueController;
 use App\Http\Controllers\Admin\ServicioController;
@@ -91,6 +92,9 @@ Route::middleware(['auth', 'role:ADMIN'])
 
         // Ciclos de retoque y fidelización (RF-06)
         Route::get('/retoques', [RetoqueController::class, 'index'])->name('retoques.index');
+
+        // Bitácora de incidentes operacionales, solo lectura (RF-08 · RN-21)
+        Route::get('/incidentes', [IncidenteController::class, 'index'])->name('incidentes.index');
     });
 
 // Cliente — motor de reservas (RF-03)

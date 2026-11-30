@@ -6,6 +6,7 @@
         'adicionales' => ['label' => 'Adicionales', 'ruta' => 'admin.adicionales.index'],
         'puestos' => ['label' => 'Puestos', 'ruta' => 'admin.puestos.index'],
         'retoques' => ['label' => 'Retoques', 'ruta' => 'admin.retoques.index'],
+        'incidentes' => ['label' => 'Incidentes', 'ruta' => 'admin.incidentes.index'],
     ];
 @endphp
 

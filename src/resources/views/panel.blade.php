@@ -44,6 +44,9 @@
             <x-panel-card titulo="Ciclos de retoque" ruta="admin.retoques.index">
                 Fechas estimadas de retorno y recordatorios de fidelización.
             </x-panel-card>
+            <x-panel-card titulo="Incidentes" ruta="admin.incidentes.index">
+                Bitácora inmutable de cancelaciones tardías y fallas operativas.
+            </x-panel-card>
         @elseif ($usuario->rol === 'PROFESIONAL')
             <x-panel-card titulo="Mi agenda" ruta="agenda.index">
                 Bloques asignados y estado de cada cita.
