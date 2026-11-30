@@ -50,6 +50,11 @@
         </form>
     </div>
 
+    <p class="mt-6 text-center text-sm text-slate-500">
+        ¿Aún no tienes cuenta?
+        <a href="{{ route('registro.create') }}" class="font-medium text-pink-700 hover:underline">Regístrate</a>
+    </p>
+
     <p class="mt-6 text-center text-xs text-slate-400">
         Prototipo académico · TIP-INF-401
     </p>

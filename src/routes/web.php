@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\IncidenteController;
 use App\Http\Controllers\Admin\PuestoController;
 use App\Http\Controllers\Admin\RetoqueController;
 use App\Http\Controllers\Admin\ServicioController;
+use App\Http\Controllers\Admin\UsuarioController;
 use App\Http\Controllers\Agenda\AceptarOfertaEsperaController;
 use App\Http\Controllers\Agenda\AceptarOfertaPublicaController;
 use App\Http\Controllers\Agenda\CancelarCitaController;
@@ -20,6 +21,7 @@ use App\Http\Controllers\Agenda\RechazarOfertaEsperaController;
 use App\Http\Controllers\Agenda\ReenviarConfirmacionCitaController;
 use App\Http\Controllers\Agenda\ReservaController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\Auth\RegistroController;
 use App\Http\Controllers\PanelController;
 use Illuminate\Support\Facades\Route;
 
@@ -53,6 +55,12 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [AuthenticatedSessionController::class, 'store'])
         ->middleware('throttle:5,1')
         ->name('login.store');
+
+    // Registro público de clientas (RF-01)
+    Route::get('/register', [RegistroController::class, 'create'])->name('registro.create');
+    Route::post('/register', [RegistroController::class, 'store'])
+        ->middleware('throttle:5,1')
+        ->name('registro.store');
 });
 
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
@@ -99,6 +107,13 @@ Route::middleware(['auth', 'role:ADMIN'])
 
         // Bitácora de incidentes operacionales, solo lectura (RF-08 · RN-21)
         Route::get('/incidentes', [IncidenteController::class, 'index'])->name('incidentes.index');
+
+        // Usuarios y especialistas (RF-01)
+        Route::get('/usuarios', [UsuarioController::class, 'index'])->name('usuarios.index');
+        Route::post('/usuarios', [UsuarioController::class, 'store'])->name('usuarios.store');
+        Route::put('/usuarios/{usuario}', [UsuarioController::class, 'update'])->name('usuarios.update');
+        Route::patch('/usuarios/{usuario}/deshabilitar', [UsuarioController::class, 'deshabilitar'])->name('usuarios.deshabilitar');
+        Route::patch('/usuarios/{usuario}/habilitar', [UsuarioController::class, 'habilitar'])->name('usuarios.habilitar');
     });
 
 // Cliente — motor de reservas (RF-03)

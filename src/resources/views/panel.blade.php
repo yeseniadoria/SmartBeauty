@@ -50,6 +50,9 @@
             <x-panel-card titulo="Incidentes" ruta="admin.incidentes.index">
                 Bitácora inmutable de cancelaciones tardías y fallas operativas.
             </x-panel-card>
+            <x-panel-card titulo="Usuarios y especialistas" ruta="admin.usuarios.index">
+                Alta y gestión de administradoras, especialistas y clientas.
+            </x-panel-card>
         @elseif ($usuario->rol === 'PROFESIONAL')
             <x-panel-card titulo="Mi agenda" ruta="agenda.index">
                 Bloques asignados y estado de cada cita.

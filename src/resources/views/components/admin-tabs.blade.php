@@ -8,6 +8,7 @@
         'puestos' => ['label' => 'Puestos', 'ruta' => 'admin.puestos.index'],
         'retoques' => ['label' => 'Retoques', 'ruta' => 'admin.retoques.index'],
         'incidentes' => ['label' => 'Incidentes', 'ruta' => 'admin.incidentes.index'],
+        'usuarios' => ['label' => 'Usuarios', 'ruta' => 'admin.usuarios.index'],
     ];
 @endphp
 
