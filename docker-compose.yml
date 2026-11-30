@@ -1,6 +1,8 @@
 # SmartBeauty Core System — entorno de ejecución del prototipo (EA2)
 # Uso:  docker compose up -d   →   http://localhost:8000
 #       bandeja de correo (Mailpit) → http://localhost:8025
+# Nombre de proyecto fijo: no depende del nombre de la carpeta.
+name: smartbeauty
 services:
   app:
     image: smartbeauty_php:latest
