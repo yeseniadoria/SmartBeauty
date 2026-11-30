@@ -88,6 +88,20 @@
                 @error('color_agenda')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
             </div>
 
+            <div data-rol-profesional>
+                <label for="puesto_id" class="mb-1 block text-sm font-medium text-slate-700">Puesto de trabajo</label>
+                <select id="puesto_id" name="puesto_id"
+                        class="block w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-pink-500 focus:ring-2 focus:ring-pink-200">
+                    <option value="">Automático (primer puesto libre)</option>
+                    @foreach ($puestos as $puesto)
+                        <option value="{{ $puesto->id }}" @selected(old('puesto_id') == $puesto->id)>
+                            {{ $puesto->nombre }} ({{ $puesto->codigo }})
+                        </option>
+                    @endforeach
+                </select>
+                @error('puesto_id')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
+            </div>
+
             <div>
                 <label for="password" class="mb-1 block text-sm font-medium text-slate-700">Contraseña</label>
                 <input id="password" name="password" type="password" required autocomplete="new-password"
@@ -205,6 +219,19 @@
                                     <div data-rol-profesional>
                                         <label class="mb-1 block text-sm font-medium text-slate-700">Color de agenda</label>
                                         <x-color-picker name="color_agenda" :value="$usuario->profesional?->color_agenda ?? '#EC4899'" />
+                                    </div>
+
+                                    <div data-rol-profesional>
+                                        <label class="mb-1 block text-sm font-medium text-slate-700">Puesto de trabajo</label>
+                                        <select name="puesto_id"
+                                                class="block w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-pink-500 focus:ring-2 focus:ring-pink-200">
+                                            <option value="">Automático (primer puesto libre)</option>
+                                            @foreach ($puestos as $puesto)
+                                                <option value="{{ $puesto->id }}" @selected($usuario->profesional?->puesto_id == $puesto->id)>
+                                                    {{ $puesto->nombre }} ({{ $puesto->codigo }})
+                                                </option>
+                                            @endforeach
+                                        </select>
                                     </div>
 
                                     <div data-rol-cliente>

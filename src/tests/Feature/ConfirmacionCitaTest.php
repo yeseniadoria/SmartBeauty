@@ -51,7 +51,11 @@ class ConfirmacionCitaTest extends TestCase
             'rol' => 'PROFESIONAL',
             'nombre' => 'Profesional de prueba',
         ]);
-        $this->profesional = Profesional::create(['usuario_id' => $usuarioProfesional->id]);
+        $puesto = Puesto::create(['codigo' => 'P-01', 'nombre' => 'Puesto de prueba', 'activo' => true]);
+        $this->profesional = Profesional::create([
+            'usuario_id' => $usuarioProfesional->id,
+            'puesto_id' => $puesto->id,
+        ]);
 
         $this->servicio = Servicio::create([
             'nombre' => 'Esmaltado de prueba',
@@ -93,11 +97,6 @@ class ConfirmacionCitaTest extends TestCase
     public function test_new_reservation_queues_its_confirmation_email(): void
     {
         Queue::fake();
-        Puesto::create([
-            'codigo' => 'P-01',
-            'nombre' => 'Puesto de prueba',
-            'activo' => true,
-        ]);
 
         $inicio = now()->addDay()->setTime(10, 0);
 

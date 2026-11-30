@@ -6,6 +6,8 @@
         'servicios' => ['label' => 'Catálogo', 'ruta' => 'admin.servicios.index'],
         'adicionales' => ['label' => 'Adicionales', 'ruta' => 'admin.adicionales.index'],
         'puestos' => ['label' => 'Puestos', 'ruta' => 'admin.puestos.index'],
+        'horarios' => ['label' => 'Horarios', 'ruta' => 'admin.horarios.index'],
+        'excepciones' => ['label' => 'Calendario', 'ruta' => 'admin.excepciones.index'],
         'retoques' => ['label' => 'Retoques', 'ruta' => 'admin.retoques.index'],
         'incidentes' => ['label' => 'Incidentes', 'ruta' => 'admin.incidentes.index'],
         'usuarios' => ['label' => 'Usuarios', 'ruta' => 'admin.usuarios.index'],

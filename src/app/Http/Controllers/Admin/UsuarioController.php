@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\UsuarioRequest;
+use App\Models\Puesto;
 use App\Models\User;
 use App\Services\UsuarioService;
 use Illuminate\Http\RedirectResponse;
@@ -23,6 +24,7 @@ class UsuarioController extends Controller
     {
         return view('admin.usuarios.index', [
             'usuarios' => $this->usuarioService->listar(),
+            'puestos' => Puesto::where('activo', true)->orderBy('id')->get(),
         ]);
     }
 

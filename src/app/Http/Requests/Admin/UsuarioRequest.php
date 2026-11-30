@@ -38,6 +38,7 @@ class UsuarioRequest extends FormRequest
             'telefono' => ['nullable', 'string', 'max:20'],
             'especialidad' => ['nullable', 'required_if:rol,PROFESIONAL', 'string', 'max:120'],
             'color_agenda' => ['nullable', 'regex:/^#[0-9A-Fa-f]{6}$/'],
+            'puesto_id' => ['nullable', 'integer', 'exists:puestos,id'],
         ];
     }
 

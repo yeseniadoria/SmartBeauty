@@ -44,6 +44,12 @@
             <x-panel-card titulo="Puestos y capacidad" ruta="admin.puestos.index">
                 Estaciones físicas y parámetros operativos del local.
             </x-panel-card>
+            <x-panel-card titulo="Horarios laborales" ruta="admin.horarios.index">
+                Bloques de atención por especialista y día de la semana.
+            </x-panel-card>
+            <x-panel-card titulo="Excepciones de calendario" ruta="admin.excepciones.index">
+                Cierres, feriados y aperturas extraordinarias.
+            </x-panel-card>
             <x-panel-card titulo="Ciclos de retoque" ruta="admin.retoques.index">
                 Fechas estimadas de retorno y recordatorios de fidelización.
             </x-panel-card>

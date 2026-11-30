@@ -41,7 +41,11 @@ class DashboardTest extends TestCase
         $this->cliente = Cliente::create(['usuario_id' => $usuarioCliente->id]);
 
         $usuarioProfesional = User::factory()->create(['rol' => 'PROFESIONAL']);
-        $this->profesional = Profesional::create(['usuario_id' => $usuarioProfesional->id]);
+        $puesto = Puesto::create(['codigo' => 'P-01', 'nombre' => 'Puesto 1', 'activo' => true]);
+        $this->profesional = Profesional::create([
+            'usuario_id' => $usuarioProfesional->id,
+            'puesto_id' => $puesto->id,
+        ]);
 
         $this->servicio = Servicio::create([
             'nombre' => 'Esmaltado de prueba',
@@ -89,8 +93,15 @@ class DashboardTest extends TestCase
     /** RF-09: la ocupación efectiva se calcula sobre horas agendadas y capacidad. */
     public function test_occupancy_rate_is_computed_from_booked_hours_and_capacity(): void
     {
-        $this->crearPuesto('P-01');
-        $this->crearPuesto('P-02');
+        // Segundo profesional con puesto fijo para que la capacidad sea 2.
+        $usuarioProf2 = User::factory()->create(['rol' => 'PROFESIONAL']);
+        $puesto2 = Puesto::create(['codigo' => 'P-02', 'nombre' => 'Puesto 2', 'activo' => true]);
+        Profesional::create([
+            'usuario_id' => $usuarioProf2->id,
+            'puesto_id' => $puesto2->id,
+            'activo' => true,
+        ]);
+
         $this->crearHorarioSemanal('09:00:00', '20:00:00');
 
         // Ocupa puesto: 2 h el día del rango.

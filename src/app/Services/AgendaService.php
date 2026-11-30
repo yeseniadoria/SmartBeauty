@@ -29,10 +29,12 @@ class AgendaService
         return max(5, (int) Configuracion::obtener('SLOT_GRANULARITY_MIN', 15));
     }
 
-    /** Capacidad efectiva del bloque = cantidad de puestos activos (RN-06). */
+    /** Capacidad efectiva del bloque = cantidad de profesionales activos con puesto asignado (RN-06). */
     public function capacidadEfectiva(): int
     {
-        return Puesto::where('activo', true)->count();
+        return Profesional::where('activo', true)
+            ->whereNotNull('puesto_id')
+            ->count();
     }
 
     /**

@@ -80,12 +80,16 @@ class AgendaServiceTest extends TestCase
         $this->assertSame(5, $this->agenda()->granularidad());
     }
 
-    /** RN-06: la capacidad efectiva cuenta solo puestos activos. */
-    public function test_capacidad_efectiva_counts_only_active_puestos(): void
+    /** RN-06: la capacidad efectiva cuenta solo profesionales activos con puesto asignado. */
+    public function test_capacidad_efectiva_counts_only_active_profesionales_with_puesto(): void
     {
-        $this->crearPuesto('P-01');
-        $this->crearPuesto('P-02');
-        Puesto::create(['codigo' => 'P-03', 'nombre' => 'Puesto inactivo', 'activo' => false]);
+        $this->crearProfesional('Ana');
+        $this->crearProfesional('Bea');
+        $this->crearProfesional('Inactiva', activo: false);
+
+        // Profesional sin puesto fijo no contribuye a la capacidad.
+        $usuarioSinPuesto = User::factory()->create(['rol' => 'PROFESIONAL']);
+        Profesional::create(['usuario_id' => $usuarioSinPuesto->id, 'activo' => true]);
 
         $this->assertSame(2, $this->agenda()->capacidadEfectiva());
     }
@@ -170,10 +174,12 @@ class AgendaServiceTest extends TestCase
         $this->agenda()->cotizar(999999);
     }
 
-    /** RN-06: sin puestos activos no hay disponibilidad. */
+    /** RN-06: sin profesionales con puesto asignado no hay disponibilidad. */
     public function test_disponibilidad_is_empty_without_active_puestos(): void
     {
-        $profesional = $this->crearProfesional('Ana');
+        // Profesional sin puesto fijo: no contribuye a la capacidad efectiva.
+        $usuario = User::factory()->create(['rol' => 'PROFESIONAL']);
+        $profesional = Profesional::create(['usuario_id' => $usuario->id, 'activo' => true]);
         $this->crearHorario($profesional, 1, '09:00:00', '11:00:00');
 
         $slots = $this->agenda()->disponibilidad($this->servicio->id, Carbon::parse('2026-11-16'));
@@ -257,17 +263,15 @@ class AgendaServiceTest extends TestCase
     /** RN-06: al alcanzar la capacidad del bloque no se ofrecen más slots. */
     public function test_disponibilidad_respects_block_capacity(): void
     {
-        $this->crearPuesto('P-01');
-        $this->crearPuesto('P-02'); // capacidad = 2
-
+        // Capacidad = 2 profesionales con puesto fijo.
         $ana = $this->crearProfesional('Ana');
         $this->crearHorario($ana, 1, '09:00:00', '11:00:00');
 
-        // Dos profesionales sin horario, pero con citas que ocupan 09:00–10:00.
+        // Segunda profesional con puesto (sin horario) que ocupa el bloque 09:00.
         $bea = $this->crearProfesional('Bea');
-        $caro = $this->crearProfesional('Caro');
         $this->crearCita($bea, Carbon::parse('2026-11-16 09:00:00'), 1, Cita::ESTADO_FINALIZADA);
-        $this->crearCita($caro, Carbon::parse('2026-11-16 09:00:00'), 1, Cita::ESTADO_FINALIZADA);
+        // Ana también ocupa el bloque 09:00 → ocupación (2) == capacidad (2).
+        $this->crearCita($ana, Carbon::parse('2026-11-16 09:00:00'), 1, Cita::ESTADO_FINALIZADA);
 
         $slots = $this->agenda()->disponibilidad($this->servicio->id, Carbon::parse('2026-11-16'));
 
@@ -461,8 +465,16 @@ class AgendaServiceTest extends TestCase
     {
         $usuario = User::factory()->create(['nombre' => $nombre, 'rol' => 'PROFESIONAL']);
 
+        // Cada profesional tiene un puesto fijo asignado (modelo de estación propia).
+        $puesto = Puesto::create([
+            'codigo' => 'P-'.Str::upper(Str::random(4)),
+            'nombre' => 'Puesto '.$nombre,
+            'activo' => true,
+        ]);
+
         return Profesional::create([
             'usuario_id' => $usuario->id,
+            'puesto_id' => $puesto->id,
             'color_agenda' => $color,
             'activo' => $activo,
         ]);

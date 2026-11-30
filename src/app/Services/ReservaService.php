@@ -6,7 +6,7 @@ use App\Exceptions\SlotNoDisponibleException;
 use App\Models\Cita;
 use App\Models\CitaAdicional;
 use App\Models\Cliente;
-use App\Models\Puesto;
+use App\Models\Profesional;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -32,11 +32,15 @@ class ReservaService
     public function reservar(Cliente $cliente, array $datos): Cita
     {
         return DB::transaction(function () use ($cliente, $datos): Cita {
-            // Capacidad efectiva del bloque, bloqueada para evitar cambios en la transacción (RN-06).
-            $capacidad = Puesto::where('activo', true)->lockForUpdate()->count();
+            // Capacidad efectiva del bloque (profesionales con puesto fijo asignado),
+            // bloqueada para evitar cambios en la transacción (RN-06).
+            $capacidad = Profesional::where('activo', true)
+                ->whereNotNull('puesto_id')
+                ->lockForUpdate()
+                ->count();
 
             if ($capacidad === 0) {
-                throw new SlotNoDisponibleException('No hay puestos activos configurados.');
+                throw new SlotNoDisponibleException('No hay profesionales con puesto asignado.');
             }
 
             $cotizacion = $this->agenda->cotizar((int) $datos['servicio_id'], $datos['adicionales'] ?? []);
@@ -72,12 +76,18 @@ class ReservaService
                 throw new SlotNoDisponibleException('La especialista ya tiene una cita en ese bloque.');
             }
 
+            $profesional = Profesional::findOrFail((int) $datos['profesional_id']);
+
+            if (! $profesional->puesto_id) {
+                throw new SlotNoDisponibleException('La especialista no tiene un puesto asignado.');
+            }
+
             $cita = Cita::create([
                 'uuid' => (string) Str::uuid(),
                 'cliente_id' => $cliente->id,
                 'profesional_id' => (int) $datos['profesional_id'],
                 'servicio_id' => $servicio->id,
-                'puesto_id' => $this->puestoLibre($inicio, $fin)?->id,
+                'puesto_id' => $profesional->puesto_id,
                 'precio_total_clp' => $cotizacion['precio_clp'],
                 'fecha_inicio' => $inicio,
                 'fecha_fin' => $fin,
@@ -96,21 +106,5 @@ class ReservaService
 
             return $cita;
         });
-    }
-
-    /** Primer puesto activo que no esté ocupado en el bloque. */
-    private function puestoLibre(Carbon $inicio, Carbon $fin): ?Puesto
-    {
-        $ocupados = Cita::where('fecha_inicio', '<', $fin)
-            ->where('fecha_fin', '>', $inicio)
-            ->whereNotIn('estado', Cita::ESTADOS_LIBERAN_PUESTO)
-            ->whereNotNull('puesto_id')
-            ->pluck('puesto_id')
-            ->all();
-
-        return Puesto::where('activo', true)
-            ->whereNotIn('id', $ocupados)
-            ->orderBy('id')
-            ->first();
     }
 }

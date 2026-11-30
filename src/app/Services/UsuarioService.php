@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Cliente;
 use App\Models\Profesional;
+use App\Models\Puesto;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
@@ -103,9 +104,12 @@ class UsuarioService
     private function sincronizarPerfil(User $usuario, array $datos): void
     {
         if ($usuario->rol === 'PROFESIONAL') {
+            $puestoId = $this->resolverPuesto($datos['puesto_id'] ?? null);
+
             Profesional::updateOrCreate(
                 ['usuario_id' => $usuario->id],
                 [
+                    'puesto_id' => $puestoId,
                     'especialidad' => $datos['especialidad'] ?? null,
                     'color_agenda' => $datos['color_agenda'] ?? '#EC4899',
                     'activo' => $usuario->activo,
@@ -134,5 +138,23 @@ class UsuarioService
         // ADMIN: no requiere fila de perfil.
         Cliente::where('usuario_id', $usuario->id)->delete();
         Profesional::where('usuario_id', $usuario->id)->delete();
+    }
+
+    /**
+     * Resuelve el puesto para una profesional: usa el indicado o asigna
+     * el primer puesto activo libre.
+     */
+    private function resolverPuesto(?int $puestoId): ?int
+    {
+        if ($puestoId !== null) {
+            return $puestoId;
+        }
+
+        $ocupados = Profesional::whereNotNull('puesto_id')->pluck('puesto_id')->all();
+
+        return Puesto::where('activo', true)
+            ->whereNotIn('id', $ocupados)
+            ->orderBy('id')
+            ->value('id');
     }
 }

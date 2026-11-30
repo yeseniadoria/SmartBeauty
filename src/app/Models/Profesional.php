@@ -12,6 +12,7 @@ class Profesional extends Model
 
     protected $fillable = [
         'usuario_id',
+        'puesto_id',
         'especialidad',
         'color_agenda',
         'activo',
@@ -30,6 +31,11 @@ class Profesional extends Model
     public function usuario(): BelongsTo
     {
         return $this->belongsTo(User::class, 'usuario_id');
+    }
+
+    public function puesto(): BelongsTo
+    {
+        return $this->belongsTo(Puesto::class, 'puesto_id');
     }
 
     public function horarios(): HasMany

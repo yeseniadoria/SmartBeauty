@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Cliente;
 use App\Models\Profesional;
+use App\Models\Puesto;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -43,6 +44,9 @@ class UsuarioSeeder extends Seeder
             ],
         ];
 
+        $puestosDisponibles = Puesto::where('activo', true)->orderBy('id')->pluck('id')->all();
+        $indicePuesto = 0;
+
         foreach ($profesionales as $data) {
             $usuario = User::updateOrCreate(
                 ['email' => $data['email']],
@@ -57,11 +61,14 @@ class UsuarioSeeder extends Seeder
             Profesional::updateOrCreate(
                 ['usuario_id' => $usuario->id],
                 [
+                    'puesto_id' => $puestosDisponibles[$indicePuesto] ?? null,
                     'especialidad' => $data['especialidad'],
                     'color_agenda' => $data['color_agenda'],
                     'activo' => true,
                 ]
             );
+
+            $indicePuesto++;
         }
 
         // Clientes.

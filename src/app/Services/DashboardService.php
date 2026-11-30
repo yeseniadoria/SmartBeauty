@@ -5,7 +5,7 @@ namespace App\Services;
 use App\Models\Cita;
 use App\Models\HorarioLaboral;
 use App\Models\OfertaEspera;
-use App\Models\Puesto;
+use App\Models\Profesional;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Carbon;
 
@@ -27,7 +27,9 @@ class DashboardService
         $inicio = Carbon::parse($desde)->startOfDay();
         $fin = Carbon::parse($hasta)->endOfDay();
 
-        $puestosActivos = Puesto::where('activo', true)->count();
+        $puestosActivos = Profesional::where('activo', true)
+            ->whereNotNull('puesto_id')
+            ->count();
         $horasDisponibles = $this->horasDisponibles($inicio, $fin);
         $horasAgendadas = $this->horasAgendadas($inicio, $fin);
 

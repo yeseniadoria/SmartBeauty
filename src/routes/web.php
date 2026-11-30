@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Admin\AdicionalController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\ExcepcionCalendarioController;
+use App\Http\Controllers\Admin\HorarioLaboralController;
 use App\Http\Controllers\Admin\IncidenteController;
 use App\Http\Controllers\Admin\PuestoController;
 use App\Http\Controllers\Admin\RetoqueController;
@@ -102,6 +104,19 @@ Route::middleware(['auth', 'role:ADMIN'])
         Route::put('/puestos/{puesto}', [PuestoController::class, 'update'])->name('puestos.update');
         Route::patch('/puestos/{puesto}/deshabilitar', [PuestoController::class, 'deshabilitar'])->name('puestos.deshabilitar');
         Route::patch('/puestos/{puesto}/habilitar', [PuestoController::class, 'habilitar'])->name('puestos.habilitar');
+
+        // Horarios laborales por profesional (RN-22)
+        Route::get('/horarios', [HorarioLaboralController::class, 'index'])->name('horarios.index');
+        Route::post('/horarios', [HorarioLaboralController::class, 'store'])->name('horarios.store');
+        Route::put('/horarios/{horario}', [HorarioLaboralController::class, 'update'])->name('horarios.update');
+        Route::delete('/horarios/{horario}', [HorarioLaboralController::class, 'destroy'])->name('horarios.destroy');
+
+        // Excepciones de calendario (RN-22)
+        Route::get('/excepciones', [ExcepcionCalendarioController::class, 'index'])->name('excepciones.index');
+        Route::post('/excepciones', [ExcepcionCalendarioController::class, 'store'])->name('excepciones.store');
+        Route::put('/excepciones/{excepcion}', [ExcepcionCalendarioController::class, 'update'])->name('excepciones.update');
+        Route::patch('/excepciones/{excepcion}/deshabilitar', [ExcepcionCalendarioController::class, 'deshabilitar'])->name('excepciones.deshabilitar');
+        Route::patch('/excepciones/{excepcion}/habilitar', [ExcepcionCalendarioController::class, 'habilitar'])->name('excepciones.habilitar');
 
         // Ciclos de retoque y fidelización (RF-06)
         Route::get('/retoques', [RetoqueController::class, 'index'])->name('retoques.index');

@@ -13,8 +13,8 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
-            UsuarioSeeder::class,
             PuestoSeeder::class,
+            UsuarioSeeder::class,
             ServicioSeeder::class,
             AdicionalSeeder::class,        // incluye el pivot adicionales_servicio
             HorarioLaboralSeeder::class,
