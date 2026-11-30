@@ -1,0 +1,169 @@
+erDiagram
+    USUARIOS {
+        bigint id PK
+        string nombre
+        string email UK
+        string password_hash
+        enum rol
+        boolean activo
+    }
+    CLIENTES {
+        bigint id PK
+        bigint usuario_id FK
+        varbinary telefono_cifrado
+        char telefono_hash
+        text observaciones
+    }
+    PROFESIONALES {
+        bigint id PK
+        bigint usuario_id FK
+        string especialidad
+        char color_agenda
+        boolean activo
+    }
+    HORARIOS_LABORALES {
+        bigint id PK
+        bigint profesional_id FK
+        tinyint dia_semana
+        time hora_inicio
+        time hora_fin
+        boolean activo
+    }
+    EXCEPCIONES_CALENDARIO {
+        bigint id PK
+        bigint profesional_id FK
+        enum tipo
+        date fecha_desde
+        date fecha_hasta
+        time hora_inicio
+        time hora_fin
+        string motivo
+        boolean activo
+    }
+    SERVICIOS {
+        bigint id PK
+        string nombre
+        string descripcion
+        int precio_clp
+        smallint duracion_min
+        enum tipo_tecnica
+        smallint ciclo_retoque_dias
+        boolean activo
+    }
+    ADICIONALES {
+        bigint id PK
+        string nombre
+        enum tipo
+        boolean activo
+    }
+    ADICIONALES_SERVICIO {
+        bigint id PK
+        bigint adicional_id FK
+        bigint servicio_id FK
+        int precio_clp
+        smallint duracion_min
+        boolean activo
+    }
+    PUESTOS {
+        bigint id PK
+        string codigo UK
+        string nombre
+        boolean activo
+    }
+    CONFIGURACIONES {
+        string clave PK
+        string valor
+        timestamp updated_at
+    }
+    CITAS {
+        bigint id PK
+        char uuid UK
+        bigint cliente_id FK
+        bigint profesional_id FK
+        bigint servicio_id FK
+        bigint puesto_id FK
+        int precio_total_clp
+        datetime fecha_inicio
+        datetime fecha_fin
+        enum estado
+        string motivo_cancel
+        datetime cancelada_en
+    }
+    CITA_ADICIONALES {
+        bigint id PK
+        bigint cita_id FK
+        bigint adicional_id FK
+        int precio_clp
+        smallint duracion_min
+    }
+    LISTA_ESPERA {
+        bigint id PK
+        bigint cliente_id FK
+        bigint servicio_id FK
+        date fecha_objetivo
+        enum estado
+        datetime oferta_expira_en
+        int orden
+    }
+    OFERTAS_ESPERA {
+        bigint id PK
+        bigint lista_espera_id FK
+        bigint cita_liberada_id FK
+        char uuid_firma UK
+        int precio_ofertado_clp
+        enum estado
+        datetime expira_en
+        datetime resuelta_en
+    }
+    CICLOS_RETOQUE {
+        bigint id PK
+        bigint cliente_id FK
+        bigint cita_id FK
+        bigint servicio_id FK
+        date fecha_estimada
+        enum estado
+    }
+    CORREO_LOG {
+        bigint id PK
+        char uuid_firma
+        enum tipo
+        string destinatario
+        string origen_tipo
+        bigint origen_id
+        enum estado
+        tinyint intentos
+        string error_msg
+        datetime enviado_en
+    }
+    REGISTRO_INCIDENTES {
+        bigint id PK
+        enum tipo
+        enum severidad
+        string descripcion
+        string entidad_ref_tipo
+        bigint entidad_ref_id
+        string accion_contingencia
+        bigint usuario_id FK
+        timestamp created_at
+    }
+
+    USUARIOS ||--o| CLIENTES : "es"
+    USUARIOS ||--o| PROFESIONALES : "es"
+    USUARIOS ||--o{ REGISTRO_INCIDENTES : "registra"
+    PROFESIONALES ||--o{ HORARIOS_LABORALES : "tiene"
+    PROFESIONALES ||--o{ EXCEPCIONES_CALENDARIO : "tiene"
+    SERVICIOS ||--o{ ADICIONALES_SERVICIO : "precio"
+    ADICIONALES ||--o{ ADICIONALES_SERVICIO : "aplica"
+    CLIENTES ||--o{ CITAS : "reserva"
+    PROFESIONALES ||--o{ CITAS : "atiende"
+    SERVICIOS ||--o{ CITAS : "agenda"
+    PUESTOS ||--o{ CITAS : "asignado"
+    CITAS ||--o{ CITA_ADICIONALES : "incluye"
+    ADICIONALES ||--o{ CITA_ADICIONALES : "snapshot"
+    CLIENTES ||--o{ LISTA_ESPERA : "inscribe"
+    SERVICIOS ||--o{ LISTA_ESPERA : "solicita"
+    LISTA_ESPERA ||--o{ OFERTAS_ESPERA : "genera"
+    CITAS ||--o{ OFERTAS_ESPERA : "libera"
+    CITAS ||--o| CICLOS_RETOQUE : "proyecta"
+    CLIENTES ||--o{ CICLOS_RETOQUE : "tiene"
+    SERVICIOS ||--o{ CICLOS_RETOQUE : "origina"

@@ -83,6 +83,19 @@ class UsuarioService
     }
 
     /**
+     * Actualiza el perfil propio de un especialista (especialidad y color de agenda).
+     *
+     * @param  array<string, mixed>  $datos
+     */
+    public function actualizarPerfilProfesional(User $usuario, array $datos): void
+    {
+        $usuario->profesional?->update([
+            'especialidad' => $datos['especialidad'] ?? $usuario->profesional->especialidad,
+            'color_agenda' => $datos['color_agenda'],
+        ]);
+    }
+
+    /**
      * Asegura que exista la fila de perfil del rol del usuario y elimina las que ya no correspondan.
      *
      * @param  array<string, mixed>  $datos

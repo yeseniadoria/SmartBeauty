@@ -23,6 +23,7 @@ use App\Http\Controllers\Agenda\ReservaController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegistroController;
 use App\Http\Controllers\PanelController;
+use App\Http\Controllers\Perfil\MiPerfilController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -137,4 +138,10 @@ Route::middleware(['auth', 'role:CLIENTE'])->group(function () {
 // Profesional — agenda propia (RF-03)
 Route::middleware(['auth', 'role:PROFESIONAL,ADMIN'])->group(function () {
     Route::get('/mi-agenda', [MiAgendaController::class, 'index'])->name('agenda.index');
+});
+
+// Profesional — perfil propio, color de agenda (RF-01)
+Route::middleware(['auth', 'role:PROFESIONAL'])->group(function () {
+    Route::get('/mi-perfil', [MiPerfilController::class, 'edit'])->name('perfil.edit');
+    Route::put('/mi-perfil', [MiPerfilController::class, 'update'])->name('perfil.update');
 });

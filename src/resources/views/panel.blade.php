@@ -57,6 +57,9 @@
             <x-panel-card titulo="Mi agenda" ruta="agenda.index">
                 Bloques asignados y estado de cada cita.
             </x-panel-card>
+            <x-panel-card titulo="Mi perfil" ruta="perfil.edit">
+                Elige el color con el que apareces en la agenda de reservas.
+            </x-panel-card>
         @else
             <x-panel-card titulo="Reservar hora" ruta="reservar.index">
                 Disponibilidad en tiempo real según especialista y técnica.

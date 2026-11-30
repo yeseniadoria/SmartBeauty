@@ -83,9 +83,8 @@
             </div>
 
             <div data-rol-profesional>
-                <label for="color_agenda" class="mb-1 block text-sm font-medium text-slate-700">Color de agenda</label>
-                <input id="color_agenda" name="color_agenda" type="text" value="{{ old('color_agenda', '#EC4899') }}"
-                       class="block w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-pink-500 focus:ring-2 focus:ring-pink-200">
+                <label class="mb-1 block text-sm font-medium text-slate-700">Color de agenda</label>
+                <x-color-picker name="color_agenda" :value="old('color_agenda', '#EC4899')" />
                 @error('color_agenda')<p class="mt-1 text-xs text-red-600">{{ $message }}</p>@enderror
             </div>
 
@@ -205,8 +204,7 @@
 
                                     <div data-rol-profesional>
                                         <label class="mb-1 block text-sm font-medium text-slate-700">Color de agenda</label>
-                                        <input name="color_agenda" type="text" value="{{ $usuario->profesional?->color_agenda ?? '#EC4899' }}"
-                                               class="block w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-pink-500 focus:ring-2 focus:ring-pink-200">
+                                        <x-color-picker name="color_agenda" :value="$usuario->profesional?->color_agenda ?? '#EC4899'" />
                                     </div>
 
                                     <div data-rol-cliente>

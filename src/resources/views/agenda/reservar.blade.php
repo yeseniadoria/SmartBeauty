@@ -66,6 +66,8 @@
                 Indica técnica y fecha para listar los bloques disponibles.
             </div>
 
+            <div id="leyenda-especialistas" class="mb-4 hidden flex-wrap items-center gap-2"></div>
+
             <div id="slots" class="space-y-2"></div>
         </section>
     </div>
@@ -84,6 +86,7 @@
             const btnDisponibilidad = document.getElementById('btn-disponibilidad');
             const contenedorSlots = document.getElementById('slots');
             const mensajeAgenda = document.getElementById('mensaje-agenda');
+            const leyenda = document.getElementById('leyenda-especialistas');
             const csrf = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
             const urlDisponibilidad = @json(route('reservar.slots'));
             const urlReservar = @json(route('reservar.store'));
@@ -148,8 +151,26 @@
                 actualizarCotizacion();
             }
 
-            function renderSlots(slots) {
+            function colorSeguro(color) {
+                return /^#[0-9A-Fa-f]{6}$/.test(color || '') ? color : '#EC4899';
+            }
+
+            function conAlfa(hex, alfa) {
+                const sufijo = Math.round(Math.min(Math.max(alfa, 0), 1) * 255)
+                    .toString(16)
+                    .padStart(2, '0');
+                return colorSeguro(hex) + sufijo;
+            }
+
+            function limpiarSlots() {
                 contenedorSlots.innerHTML = '';
+                leyenda.innerHTML = '';
+                leyenda.classList.add('hidden');
+                leyenda.classList.remove('flex');
+            }
+
+            function renderSlots(slots) {
+                limpiarSlots();
 
                 if (!slots.length) {
                     mensajeAgenda.classList.remove('hidden');
@@ -159,50 +180,106 @@
 
                 mensajeAgenda.classList.add('hidden');
 
+                // Leyenda color → especialista (se arma con las especialistas presentes).
+                const especialistas = new Map();
                 slots.forEach((slot) => {
-                    const form = document.createElement('form');
-                    form.method = 'POST';
-                    form.action = urlReservar;
-                    form.className = 'flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 px-4 py-3';
+                    if (!especialistas.has(String(slot.profesional_id))) {
+                        especialistas.set(String(slot.profesional_id), {
+                            nombre: slot.profesional,
+                            color: colorSeguro(slot.color),
+                        });
+                    }
+                });
 
-                    const campos = {
-                        _token: csrf,
-                        servicio_id: selectServicio.value,
-                        profesional_id: slot.profesional_id,
-                        inicio: slot.inicio,
-                    };
+                const titulo = document.createElement('span');
+                titulo.className = 'text-xs font-semibold uppercase tracking-wide text-slate-500';
+                titulo.textContent = 'Especialistas:';
+                leyenda.appendChild(titulo);
 
-                    Object.entries(campos).forEach(([nombre, valor]) => {
-                        const input = document.createElement('input');
-                        input.type = 'hidden';
-                        input.name = nombre;
-                        input.value = valor;
-                        form.appendChild(input);
+                especialistas.forEach((especialista) => {
+                    const chip = document.createElement('span');
+                    chip.className = 'inline-flex items-center gap-2 rounded-full border px-2.5 py-1 text-xs font-medium';
+                    chip.style.borderColor = especialista.color;
+                    chip.style.backgroundColor = conAlfa(especialista.color, 0.12);
+                    chip.style.color = especialista.color;
+                    chip.innerHTML =
+                        '<span class="h-2.5 w-2.5 rounded-full" style="background:' + especialista.color + '"></span>' +
+                        especialista.nombre;
+                    leyenda.appendChild(chip);
+                });
+
+                leyenda.classList.remove('hidden');
+                leyenda.classList.add('flex');
+
+                // Agrupar por horario: encabezado por hora y, debajo, cada especialista disponible en su color.
+                const grupos = [];
+                const indice = new Map();
+                slots.forEach((slot) => {
+                    const clave = slot.hora;
+                    if (!indice.has(clave)) {
+                        indice.set(clave, { hora: slot.hora, slots: [] });
+                        grupos.push(indice.get(clave));
+                    }
+                    indice.get(clave).slots.push(slot);
+                });
+
+                grupos.forEach((grupo) => {
+                    const encabezado = document.createElement('div');
+                    encabezado.className = 'mt-4 mb-1 flex items-center gap-2';
+                    encabezado.innerHTML =
+                        '<span class="rounded-md bg-slate-900 px-2.5 py-1 text-sm font-bold text-white">' + grupo.hora + '</span>' +
+                        '<span class="text-xs font-normal text-slate-400">' +
+                        grupo.slots.length + ' ' + (grupo.slots.length === 1 ? 'especialista' : 'especialistas') +
+                        '</span>';
+                    contenedorSlots.appendChild(encabezado);
+
+                    grupo.slots.forEach((slot) => {
+                        const color = colorSeguro(slot.color);
+
+                        const form = document.createElement('form');
+                        form.method = 'POST';
+                        form.action = urlReservar;
+                        form.className = 'flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3 shadow-sm';
+                        form.style.borderLeft = '4px solid ' + color;
+
+                        const campos = {
+                            _token: csrf,
+                            servicio_id: selectServicio.value,
+                            profesional_id: slot.profesional_id,
+                            inicio: slot.inicio,
+                        };
+
+                        Object.entries(campos).forEach(([nombre, valor]) => {
+                            const input = document.createElement('input');
+                            input.type = 'hidden';
+                            input.name = nombre;
+                            input.value = valor;
+                            form.appendChild(input);
+                        });
+
+                        adicionalesSeleccionados().forEach((id) => {
+                            const input = document.createElement('input');
+                            input.type = 'hidden';
+                            input.name = 'adicionales[]';
+                            input.value = id;
+                            form.appendChild(input);
+                        });
+
+                        const info = document.createElement('div');
+                        info.className = 'flex items-center gap-3';
+                        info.innerHTML =
+                            '<span class="rounded-full px-2.5 py-1 text-xs font-medium" style="background:' + conAlfa(color, 0.15) + '; color:' + color + '; border:1px solid ' + conAlfa(color, 0.3) + '">' + slot.profesional + '</span>';
+                        form.appendChild(info);
+
+                        const boton = document.createElement('button');
+                        boton.type = 'submit';
+                        boton.textContent = 'Reservar';
+                        boton.className = 'rounded-md px-3 py-1.5 text-sm font-semibold text-white';
+                        boton.style.backgroundColor = color;
+                        form.appendChild(boton);
+
+                        contenedorSlots.appendChild(form);
                     });
-
-                    adicionalesSeleccionados().forEach((id) => {
-                        const input = document.createElement('input');
-                        input.type = 'hidden';
-                        input.name = 'adicionales[]';
-                        input.value = id;
-                        form.appendChild(input);
-                    });
-
-                    const info = document.createElement('div');
-                    info.className = 'flex items-center gap-3';
-                    info.innerHTML =
-                        '<span class="rounded-md border border-slate-300 bg-slate-100 px-2.5 py-1 text-sm font-bold text-slate-900">' + slot.hora + '</span>' +
-                        '<span class="h-3 w-3 rounded-full" style="background:' + (slot.color || '#EC4899') + '"></span>' +
-                        '<span class="text-sm text-slate-600">' + slot.profesional + '</span>';
-                    form.appendChild(info);
-
-                    const boton = document.createElement('button');
-                    boton.type = 'submit';
-                    boton.textContent = 'Reservar';
-                    boton.className = 'rounded-md bg-pink-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-pink-700';
-                    form.appendChild(boton);
-
-                    contenedorSlots.appendChild(form);
                 });
             }
 
@@ -220,7 +297,7 @@
 
                 mensajeAgenda.classList.remove('hidden');
                 mensajeAgenda.textContent = 'Consultando disponibilidad…';
-                contenedorSlots.innerHTML = '';
+                limpiarSlots();
 
                 try {
                     const respuesta = await fetch(urlDisponibilidad + '?' + parametros.toString(), {
@@ -241,13 +318,13 @@
 
             selectServicio.addEventListener('change', () => {
                 renderAdicionales();
-                contenedorSlots.innerHTML = '';
+                limpiarSlots();
                 mensajeAgenda.classList.remove('hidden');
                 mensajeAgenda.textContent = 'Pulsa «Ver disponibilidad» para listar los bloques.';
             });
 
             inputFecha.addEventListener('change', () => {
-                contenedorSlots.innerHTML = '';
+                limpiarSlots();
             });
 
             btnDisponibilidad.addEventListener('click', consultarDisponibilidad);
