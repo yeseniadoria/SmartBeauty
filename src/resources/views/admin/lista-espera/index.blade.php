@@ -68,8 +68,8 @@
                                 {{ $etiqueta[0] }}
                             </span>
                         </td>
-                        <td class="whitespace-nowrap px-4 py-3 text-slate-600">
-                            {{ $inscripcion->oferta_expira_en?->format('d/m/Y H:i') ?? '—' }}
+                        <td class="px-4 py-3">
+                            <x-date-time-cell :value="$inscripcion->oferta_expira_en" />
                         </td>
                     </tr>
                 @empty
@@ -106,8 +106,10 @@
                         <td class="px-4 py-3 text-slate-600">{{ $oferta->listaEspera?->servicio?->nombre ?? '—' }}</td>
                         <td class="px-4 py-3 text-slate-600">
                             @if ($oferta->cita)
-                                {{ $oferta->cita->fecha_inicio->format('d/m/Y H:i') }}
-                                · {{ $oferta->cita->profesional?->usuario?->nombre ?? '—' }}
+                                <x-date-time-cell :value="$oferta->cita->fecha_inicio" />
+                                <span class="mt-0.5 block text-xs text-slate-500">
+                                    {{ $oferta->cita->profesional?->usuario?->nombre ?? '—' }}
+                                </span>
                             @else
                                 —
                             @endif
@@ -120,8 +122,16 @@
                                 {{ $etiqueta[0] }}
                             </span>
                         </td>
-                        <td class="whitespace-nowrap px-4 py-3 text-slate-600">
-                            {{ $oferta->resuelta_en?->format('d/m/Y H:i') ?? $oferta->expira_en?->format('d/m/Y H:i') ?? '—' }}
+                        <td class="px-4 py-3">
+                            @if ($oferta->resuelta_en)
+                                <x-date-time-cell :value="$oferta->resuelta_en" />
+                                <span class="block text-xs text-slate-500">Resuelta</span>
+                            @elseif ($oferta->expira_en)
+                                <x-date-time-cell :value="$oferta->expira_en" />
+                                <span class="block text-xs text-slate-500">Expira</span>
+                            @else
+                                <span class="text-slate-400">—</span>
+                            @endif
                         </td>
                     </tr>
                 @empty

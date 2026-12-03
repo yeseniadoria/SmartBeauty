@@ -93,8 +93,8 @@
                             && in_array($cita->estado, \App\Models\Cita::ESTADOS_CANCELABLES_ADMIN, true);
                     @endphp
                     <tr>
-                        <td class="whitespace-nowrap px-4 py-3 text-slate-600">
-                            {{ $cita->fecha_inicio->format('d/m/Y H:i') }}
+                        <td class="px-4 py-3">
+                            <x-date-time-cell :value="$cita->fecha_inicio" />
                         </td>
                         <td class="px-4 py-3 font-medium text-slate-900">
                             {{ $cita->cliente?->usuario?->nombre ?? '—' }}

@@ -84,8 +84,8 @@
             <tbody class="divide-y divide-slate-100">
                 @forelse ($incidentes as $incidente)
                     <tr>
-                        <td class="whitespace-nowrap px-4 py-3 text-slate-600">
-                            {{ $incidente->created_at->format('d/m/Y H:i') }}
+                        <td class="px-4 py-3">
+                            <x-date-time-cell :value="$incidente->created_at" />
                         </td>
                         <td class="px-4 py-3 font-medium text-slate-900">
                             {{ $etiquetasTipo[$incidente->tipo] ?? $incidente->tipo }}

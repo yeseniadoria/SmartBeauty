@@ -95,9 +95,9 @@
                         <td class="px-4 py-3">
                             @if ($ofertaVigente)
                                 <div class="flex flex-col gap-1">
-                                    <span class="text-xs text-slate-600">
-                                        {{ $oferta->cita?->fecha_inicio?->format('d/m/Y H:i') }}
-                                        · expira {{ $oferta->expira_en->format('H:i') }}
+                                    <x-date-time-cell :value="$oferta->cita?->fecha_inicio" />
+                                    <span class="text-xs text-slate-500">
+                                        Expira {{ $oferta->expira_en->format('H:i') }}
                                     </span>
                                     <div class="flex gap-2">
                                         <form method="POST" action="{{ route('lista-espera.aceptar', $oferta->uuid_firma) }}">

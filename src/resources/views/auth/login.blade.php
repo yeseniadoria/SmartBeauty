@@ -67,7 +67,7 @@
     </p>
 
     <p class="mt-6 text-center text-xs text-slate-400">
-        Prototipo académico · TIP-INF-401
+        Creado por: Yesenia Doria
     </p>
 </main>
 </body>

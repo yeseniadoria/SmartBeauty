@@ -65,8 +65,8 @@
                 @forelse ($citas as $cita)
                     @php $etiqueta = $etiquetasCita[$cita->estado] ?? [$cita->estado, 'bg-slate-200 text-slate-700']; @endphp
                     <tr>
-                        <td class="whitespace-nowrap px-4 py-3 text-slate-600">
-                            {{ $cita->fecha_inicio->format('d/m/Y H:i') }}
+                        <td class="px-4 py-3">
+                            <x-date-time-cell :value="$cita->fecha_inicio" />
                         </td>
                         <td class="px-4 py-3 text-slate-600">{{ $cita->servicio?->nombre ?? '—' }}</td>
                         <td class="px-4 py-3 text-slate-600">{{ $cita->profesional?->usuario?->nombre ?? '—' }}</td>
@@ -136,8 +136,8 @@
             <tbody class="divide-y divide-slate-100">
                 @forelse ($incidentes as $incidente)
                     <tr>
-                        <td class="whitespace-nowrap px-4 py-3 text-slate-600">
-                            {{ $incidente->created_at?->format('d/m/Y H:i') ?? '—' }}
+                        <td class="px-4 py-3">
+                            <x-date-time-cell :value="$incidente->created_at" />
                         </td>
                         <td class="px-4 py-3 text-slate-600">
                             {{ $etiquetasIncidente[$incidente->tipo] ?? $incidente->tipo }}
