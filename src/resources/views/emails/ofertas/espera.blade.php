@@ -1,3 +1,4 @@
+@use('App\Models\Configuracion')
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -11,6 +12,9 @@
         $cliente = $oferta->listaEspera?->cliente?->usuario?->nombre;
     @endphp
     <main style="max-width: 560px; margin: 32px auto; padding: 24px; background: #fff; border-radius: 12px;">
+        @if ($logoNegocio = Configuracion::logoUrl())
+            <img src="{{ $logoNegocio }}" alt="{{ Configuracion::nombreNegocio() }}" style="display: block; max-height: 48px; margin-bottom: 16px;">
+        @endif
         <h1 style="margin-top: 0; color: #be185d;">¡Se liberó un cupo para ti!</h1>
         <p>Hola {{ $cliente }},</p>
         <p>Se liberó una hora que coincide con tu inscripción en la lista de espera:</p>

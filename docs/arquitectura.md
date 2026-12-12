@@ -100,6 +100,7 @@ La arquitectura base (monolito modular, MVC, C4 niveles 1–2) se mantiene respe
 | Nivel de diseño modelado como *add-on* (`adicionales` + `adicionales_servicio`)                                       | La lista del local cobra el diseño como recargo sobre la técnica              | Precio exacto por servicio mediante tabla pivote.                                                                  |
 | Catálogo real del local                                                                                               | Adoptar la lista de precios de referencia                                     | Reemplaza el catálogo semilla.                                                                                     |
 | Puesto físico fijo por profesional (`profesionales.puesto_id`)                                                        | Reflejar la operación real del salón (cada especialista usa su propio puesto) | La reserva asigna el puesto de la profesional en lugar de buscar uno libre.                                        |
+| Identidad del negocio configurable (`configuraciones`: `BUSINESS_NAME` y `BUSINESS_LOGO_PATH`)                        | El local necesita cambiar su nombre y logo sin tocar código                   | El nombre aparece en la interfaz, los títulos de pestaña y los correos; el logo se renderiza con el componente `brand-logo` y se sirve desde el disco `public` (requiere `storage:link`). |
 
 ***
 

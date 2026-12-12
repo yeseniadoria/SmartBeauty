@@ -1,17 +1,21 @@
+@use('App\Models\Configuracion')
 <!DOCTYPE html>
 <html lang="es" class="h-full">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Recuperar contraseña · SmartBeauty</title>
+    <title>Recuperar contraseña · {{ Configuracion::nombreNegocio() }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="grid h-full place-items-center bg-slate-100 px-4 font-sans text-slate-800 antialiased">
 <main class="w-full max-w-md">
-    <div class="mb-6 text-center">
-        <span class="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-xl bg-pink-600 text-xl font-bold text-white">S</span>
-        <h1 class="text-xl font-semibold text-slate-900">Recuperar contraseña</h1>
-        <p class="text-sm text-slate-500">Ingresa tu correo y te enviaremos un enlace.</p>
+    <div class="mb-8 text-center">
+        <div class="mb-4 flex justify-center">
+            <x-brand-logo />
+        </div>
+        <h1 class="text-3xl font-bold text-slate-900">{{ Configuracion::nombreNegocio() }}</h1>
+        <p class="mt-1 text-xs font-medium uppercase tracking-widest text-slate-400">SmartBeauty</p>
+        <p class="mt-3 text-sm text-slate-500">Ingresa tu correo y te enviaremos un enlace para restablecer tu contraseña.</p>
     </div>
 
     <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">

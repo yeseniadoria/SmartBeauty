@@ -1,3 +1,4 @@
+@use('App\Models\Configuracion')
 @extends('layouts.app')
 
 @section('title', 'Confirmación de reserva')
@@ -13,7 +14,7 @@
                 {{ $resultado === 'confirmada' ? 'Reserva confirmada' : 'Tu reserva ya estaba confirmada' }}
             </h1>
             <p class="mt-2 text-slate-600">
-                La hora quedó confirmada. Te esperamos en Lina Diosa Nails.
+                La hora quedó confirmada. Te esperamos en {{ Configuracion::nombreNegocio() }}.
             </p>
         @else
             <h1 class="text-2xl font-bold text-slate-900">No se pudo confirmar la reserva</h1>
@@ -25,7 +26,7 @@
 
         <a href="{{ route('login') }}"
            class="mt-6 inline-flex rounded-md bg-pink-600 px-4 py-2 font-semibold text-white hover:bg-pink-700">
-            Ir a SmartBeauty
+            Ir a {{ Configuracion::nombreNegocio() }}
         </a>
     </section>
 @endsection

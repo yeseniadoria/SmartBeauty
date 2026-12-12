@@ -3,6 +3,7 @@
 namespace App\Mail;
 
 use App\Models\Cita;
+use App\Models\Configuracion;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
@@ -23,7 +24,7 @@ class RecordatorioCitaMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Recordatorio: tu cita es pronto en Lina Diosa Nails',
+            subject: 'Recordatorio: tu cita es pronto en '.Configuracion::nombreNegocio(),
         );
     }
 

@@ -11,6 +11,8 @@ class ConfiguracionSeeder extends Seeder
     public function run(): void
     {
         $valores = [
+            'BUSINESS_NAME' => 'Lina Diosa Nails',
+            'BUSINESS_LOGO_PATH' => '',
             'SLOT_GRANULARITY_MIN' => '15',
             'WAITLIST_OFFER_MINUTES' => '15',
             'WAITLIST_MIN_LEAD_MINUTES' => '30',

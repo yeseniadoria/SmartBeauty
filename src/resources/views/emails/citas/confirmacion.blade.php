@@ -1,3 +1,4 @@
+@use('App\Models\Configuracion')
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -7,9 +8,12 @@
 </head>
 <body style="margin: 0; background: #f1f5f9; color: #1e293b; font-family: Arial, sans-serif;">
     <main style="max-width: 560px; margin: 32px auto; padding: 24px; background: #fff; border-radius: 12px;">
+        @if ($logoNegocio = Configuracion::logoUrl())
+            <img src="{{ $logoNegocio }}" alt="{{ Configuracion::nombreNegocio() }}" style="display: block; max-height: 48px; margin-bottom: 16px;">
+        @endif
         <h1 style="margin-top: 0; color: #be185d;">Confirma tu reserva</h1>
         <p>Hola {{ $cita->cliente->usuario->nombre }},</p>
-        <p>Recibimos tu solicitud de hora en Lina Diosa Nails:</p>
+        <p>Recibimos tu solicitud de hora en {{ Configuracion::nombreNegocio() }}:</p>
         <ul>
             <li><strong>Servicio:</strong> {{ $cita->servicio->nombre }}</li>
             <li><strong>Fecha:</strong> {{ $cita->fecha_inicio->format('d/m/Y') }}</li>

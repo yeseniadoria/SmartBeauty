@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Models\Configuracion;
 use App\Models\OfertaEspera;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
@@ -22,7 +23,7 @@ class OfertaEsperaMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Se liberó un cupo en Lina Diosa Nails',
+            subject: 'Se liberó un cupo en '.Configuracion::nombreNegocio(),
         );
     }
 

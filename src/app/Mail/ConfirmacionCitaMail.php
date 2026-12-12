@@ -3,6 +3,7 @@
 namespace App\Mail;
 
 use App\Models\Cita;
+use App\Models\Configuracion;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
@@ -22,7 +23,7 @@ class ConfirmacionCitaMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Confirma tu reserva en Lina Diosa Nails',
+            subject: 'Confirma tu reserva en '.Configuracion::nombreNegocio(),
         );
     }
 

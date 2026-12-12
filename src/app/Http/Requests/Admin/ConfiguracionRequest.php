@@ -18,6 +18,8 @@ class ConfiguracionRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'BUSINESS_NAME'                => ['required', 'string', 'min:2', 'max:60'],
+            'BUSINESS_LOGO'                => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:2048'],
             'SLOT_GRANULARITY_MIN'         => ['required', 'integer', 'min:5', 'max:120'],
             'WAITLIST_OFFER_MINUTES'       => ['required', 'integer', 'min:1', 'max:1440'],
             'WAITLIST_MIN_LEAD_MINUTES'    => ['required', 'integer', 'min:0', 'max:1440'],
@@ -31,6 +33,8 @@ class ConfiguracionRequest extends FormRequest
     public function attributes(): array
     {
         return [
+            'BUSINESS_NAME'                => 'nombre del negocio',
+            'BUSINESS_LOGO'                => 'logo del negocio',
             'SLOT_GRANULARITY_MIN'         => 'granularidad de slots',
             'WAITLIST_OFFER_MINUTES'       => 'vigencia de la oferta',
             'WAITLIST_MIN_LEAD_MINUTES'    => 'antelación mínima de oferta',

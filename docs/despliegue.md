@@ -12,7 +12,7 @@ En consecuencia:
 
 - **Se despliega la carpeta `src/` completa**, sin modificar una línea de código.
 - Lo específico del entorno se resuelve por **variables de `.env`** (Laravel lee `env()` únicamente dentro de `config/`, por lo que es seguro cachear la configuración).
-- Los **parámetros de negocio** (ventana de oferta, umbral de cancelación tardía, horizonte de retoque, granularidad del slot y días de atención) no van en `.env`: viven en la tabla `configuraciones` y se administran desde la pantalla **Configuración**.
+- Los **parámetros de negocio** (nombre y logo del negocio, ventana de oferta, umbral de cancelación tardía, horizonte de retoque, granularidad del slot y días de atención) no van en `.env`: viven en la tabla `configuraciones` y se administran desde la pantalla **Configuración**.
 
 ## 2. Equivalencia de componentes
 
@@ -79,7 +79,7 @@ SESSION_SECURE_COOKIE=true
    php artisan db:seed --class=ConfiguracionSeeder
    ```
 6. **Permisos de escritura** para `storage/` y `bootstrap/cache/`.
-7. **Enlace de almacenamiento público**, si se usan archivos subidos:
+7. **Enlace de almacenamiento público** (necesario para servir el logo del negocio subido desde la pantalla **Configuración**):
    ```bash
    php artisan storage:link
    ```

@@ -1,3 +1,4 @@
+@use('App\Models\Configuracion')
 @extends('layouts.app')
 
 @section('title', 'Cancelación de reserva')
@@ -32,7 +33,7 @@
 
         <a href="{{ route('login') }}"
            class="mt-6 inline-flex rounded-md bg-pink-600 px-4 py-2 font-semibold text-white hover:bg-pink-700">
-            Ir a SmartBeauty
+            Ir a {{ Configuracion::nombreNegocio() }}
         </a>
     </section>
 @endsection

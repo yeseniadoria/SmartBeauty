@@ -6,12 +6,15 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\ConfiguracionRequest;
 use App\Models\Configuracion;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 /**
  * Gestión de los parámetros configurables del sistema (tabla `configuraciones`).
- * Permite ajustar granularidad de agenda, tiempos de lista de espera,
- * umbral de cancelación tardía y horizonte de alertas de retoque.
+ * Permite ajustar la identidad del negocio (nombre y logo) y los parámetros
+ * operativos: granularidad de agenda, tiempos de lista de espera, umbral de
+ * cancelación tardía y horizonte de alertas de retoque.
  */
 class ConfiguracionController extends Controller
 {
@@ -95,11 +98,21 @@ class ConfiguracionController extends Controller
 
         return view('admin.configuraciones.index', [
             'parametros' => $parametros,
+            'nombreNegocio' => Configuracion::nombreNegocio(),
         ]);
     }
 
     public function update(ConfiguracionRequest $request): RedirectResponse
     {
+        Configuracion::updateOrCreate(
+            ['clave' => 'BUSINESS_NAME'],
+            ['valor' => trim((string) $request->input('BUSINESS_NAME')), 'updated_at' => now()],
+        );
+
+        if ($request->hasFile('BUSINESS_LOGO')) {
+            $this->guardarLogo($request->file('BUSINESS_LOGO'));
+        }
+
         foreach ($this->parametros() as $parametro) {
             $clave = $parametro['clave'];
             $valor = $request->input($clave);
@@ -113,5 +126,22 @@ class ConfiguracionController extends Controller
         return redirect()
             ->route('admin.configuraciones.index')
             ->with('status', 'Configuración del sistema actualizada correctamente.');
+    }
+
+    /** Almacena el logo en el disco público y elimina el anterior para no acumular archivos. */
+    private function guardarLogo(UploadedFile $archivo): void
+    {
+        $anterior = Configuracion::obtener('BUSINESS_LOGO_PATH');
+
+        $ruta = $archivo->store('branding', 'public');
+
+        Configuracion::updateOrCreate(
+            ['clave' => 'BUSINESS_LOGO_PATH'],
+            ['valor' => $ruta, 'updated_at' => now()],
+        );
+
+        if ($anterior && $anterior !== $ruta) {
+            Storage::disk('public')->delete($anterior);
+        }
     }
 }

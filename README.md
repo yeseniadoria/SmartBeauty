@@ -95,6 +95,8 @@ MAIL_FROM_ADDRESS="no-reply@linadiosanails.cl"
 
 | Parámetro | Valor por defecto | Controla |
 |-----------|-------------------|----------|
+| `BUSINESS_NAME` | `Lina Diosa Nails` | Nombre comercial mostrado en la interfaz, los títulos de pestaña y los correos |
+| `BUSINESS_LOGO_PATH` | *(vacío)* | Ruta del logo dentro del disco `public`; se llena al subir la imagen (no se edita a mano) |
 | `SLOT_GRANULARITY_MIN` | 15 | Granularidad de los bloques de agenda (minutos) |
 | `WAITLIST_OFFER_MINUTES` | 15 | Vigencia de la oferta de un cupo liberado |
 | `WAITLIST_MIN_LEAD_MINUTES` | 30 | Antelación mínima para ofertar un cupo |
@@ -102,6 +104,8 @@ MAIL_FROM_ADDRESS="no-reply@linadiosanails.cl"
 | `CANCELLATION_LATE_THRESHOLD_HOURS` | 2 | Horas de antelación que separan cancelación a tiempo de tardía |
 | `RETOUCH_ALERT_HORIZON_DAYS` | 3 | Días de antelación del aviso de retoque |
 | `BUSINESS_DAYS_PER_WEEK` | 7 | Días de atención semanales (7 = sin festivos fijos) |
+
+> **Identidad del negocio**: el nombre comercial (`BUSINESS_NAME`) y el logo (`BUSINESS_LOGO_PATH`) se administran desde la misma pantalla **Configuración**, en la sección de identidad. El logo se sube como archivo (PNG, JPG o WEBP, máx. 2 MB) y se guarda en el disco `public` (carpeta `branding/`); el sistema borra el anterior al reemplazarlo. Se renderiza con el componente `x-brand-logo` en las pantallas de acceso (login, registro y recuperación) y en el encabezado del panel; en los correos el logo se inserta con `Configuracion::logoUrl()` y el nombre aparece en asunto y cuerpo. Requiere `php artisan storage:link` (ver [despliegue](docs/despliegue.md)).
 
 ### 3. Construir la imagen y levantar los servicios
 

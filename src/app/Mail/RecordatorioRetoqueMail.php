@@ -3,6 +3,7 @@
 namespace App\Mail;
 
 use App\Models\CicloRetoque;
+use App\Models\Configuracion;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
@@ -20,7 +21,7 @@ class RecordatorioRetoqueMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Es hora de agendar tu retoque en Lina Diosa Nails',
+            subject: 'Es hora de agendar tu retoque en '.Configuracion::nombreNegocio(),
         );
     }
 

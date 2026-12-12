@@ -1,10 +1,11 @@
+@use('App\Models\Configuracion')
 <!DOCTYPE html>
 <html lang="es" class="h-full">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Panel') · SmartBeauty</title>
+    <title>@yield('title', 'Panel') · {{ Configuracion::nombreNegocio() }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="h-full bg-slate-100 font-sans text-slate-800 antialiased">
@@ -17,10 +18,10 @@
                 @endauth
 
                 <a href="{{ route('panel') }}" class="flex items-center gap-2">
-                    <span class="grid h-9 w-9 place-items-center rounded-lg bg-pink-600 font-bold text-white">S</span>
+                    <x-brand-logo variante="pequeno" />
                     <span class="leading-tight">
-                        <span class="block font-semibold text-slate-900">SmartBeauty</span>
-                        <span class="block text-xs text-slate-500">Lina Diosa Nails</span>
+                        <span class="block font-semibold text-slate-900">{{ Configuracion::nombreNegocio() }}</span>
+                        <span class="block text-xs text-slate-500">SmartBeauty</span>
                     </span>
                 </a>
             </div>

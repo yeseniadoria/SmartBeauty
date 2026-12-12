@@ -17,6 +17,7 @@ erDiagram
     PROFESIONALES {
         bigint id PK
         bigint usuario_id FK
+        bigint puesto_id FK
         string especialidad
         char color_agenda
         boolean activo
@@ -157,6 +158,7 @@ erDiagram
     CLIENTES ||--o{ CITAS : "reserva"
     PROFESIONALES ||--o{ CITAS : "atiende"
     SERVICIOS ||--o{ CITAS : "agenda"
+    PUESTOS |o--o| PROFESIONALES : "asigna"
     PUESTOS ||--o{ CITAS : "asignado"
     CITAS ||--o{ CITA_ADICIONALES : "incluye"
     ADICIONALES ||--o{ CITA_ADICIONALES : "snapshot"
