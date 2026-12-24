@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Cita;
+use App\Models\CitaAdicional;
 use App\Models\CicloRetoque;
 use App\Models\Cliente;
 use App\Models\CorreoLog;
@@ -32,6 +33,7 @@ class DatosDemoSeeder extends Seeder
         // (compatible con MySQL y SQLite de testing).
         OfertaEspera::query()->delete();
         CicloRetoque::query()->delete();
+        CitaAdicional::query()->delete();
         CorreoLog::query()->delete();
         RegistroIncidente::query()->delete();
         ListaEspera::query()->delete();

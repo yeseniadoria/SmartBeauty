@@ -2,7 +2,7 @@
 
 Documento que explica cómo el sistema construido y validado en Docker pasa a funcionar en el hosting cPanel. Complementa el [README](../README.md) y el documento de [arquitectura](arquitectura.md).
 
----
+***
 
 ## 1. Principio
 
@@ -16,17 +16,17 @@ En consecuencia:
 
 ## 2. Equivalencia de componentes
 
-| En Docker (prototipo) | En cPanel (producción) |
-|---|---|
-| Servicio `app` = `php:8.2-apache` | PHP 8.2 activado desde **MultiPHP Manager** + el Apache del hosting |
+| En Docker (prototipo)                                                                                    | En cPanel (producción)                                                            |
+| -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Servicio `app` = `php:8.2-apache`                                                                        | PHP 8.2 activado desde **MultiPHP Manager** + el Apache del hosting               |
 | Extensiones del `docker/php/Dockerfile`: `pdo_mysql`, `mbstring`, `gd`, `zip`, `bcmath`, `exif`, `pcntl` | Se activan en **Select PHP Version → Extensions** (cPanel ya las trae compiladas) |
-| `APACHE_DOCUMENT_ROOT` hacia `public/` | **DocumentRoot** del (sub)dominio apuntando a `.../src/public` |
-| Servicio `db` = `mysql:8.0` | **MySQL Databases**: base y usuario creados en cPanel, host `localhost` |
-| Servicio `queue` = `queue:work database` | **Cron cada minuto** con `queue:work --stop-when-empty` |
-| Servicio `scheduler` = `schedule:work` | **Cron cada minuto** con `schedule:run` |
-| Servicio `mailpit` (SMTP 1025) | Cuenta de correo del dominio (`mail.linadiosanails.cl`, SMTP 587) |
-| `npm run build` en el equipo de desarrollo | Los assets se compilan **antes de subir**, ya generados en `public/build` |
-| `pcov` | No aplica: es exclusivo de los reportes de cobertura |
+| `APACHE_DOCUMENT_ROOT` hacia `public/`                                                                   | **DocumentRoot** del (sub)dominio apuntando a `.../src/public`                    |
+| Servicio `db` = `mysql:8.0`                                                                              | **MySQL Databases**: base y usuario creados en cPanel, host `localhost`           |
+| Servicio `queue` = `queue:work database`                                                                 | **Cron cada minuto** con `queue:work --stop-when-empty`                           |
+| Servicio `scheduler` = `schedule:work`                                                                   | **Cron cada minuto** con `schedule:run`                                           |
+| Servicio `mailpit` (SMTP 1025)                                                                           | Cuenta de correo del dominio (`mail.linadiosanails.cl`, SMTP 587)                 |
+| `npm run build` en el equipo de desarrollo                                                               | Los assets se compilan **antes de subir**, ya generados en `public/build`         |
+| `pcov`                                                                                                   | No aplica: es exclusivo de los reportes de cobertura                              |
 
 ## 3. Artefactos que no se despliegan
 
@@ -104,14 +104,14 @@ cPanel no mantiene procesos residentes, por lo que las dos piezas que en Docker 
 
 ## 7. Riesgos y mitigaciones
 
-| Riesgo | Mitigación |
-|--------|-----------|
+| Riesgo                                                                                                            | Mitigación                                                                                                                                    |
+| ----------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | **DocumentRoot mal configurado**: si el dominio sirve la raíz del proyecto, el `.env` quedaría accesible por URL. | Apuntar el DocumentRoot a `public/`. Si el hosting obliga `public_html`, mover el contenido de `public/` y corregir las rutas en `index.php`. |
-| **Extensiones PHP ausentes** (`gd`, `zip`, `bcmath`, `pdo_mysql`). | Activarlas desde Select PHP Version antes de la primera petición. |
-| **Colas sin daemon**: cPanel no mantiene `queue:work` vivo. | Ejecución por cron con `--stop-when-empty`. Plan de último recurso: `QUEUE_CONNECTION=sync`, asumiendo el costo de latencia en la petición. |
-| **Límite de correos por hora** del hosting y entregabilidad. | Envío asíncrono con reintentos, registro en `correo_log`, incidente `FALLA_CORREO` y SPF/DKIM del dominio configurados. |
-| **Assets no compilados** en el servidor (sin Node). | Compilar `public/build` antes de subir. |
-| **Procesos largos** cortados por el hosting. | `--max-time` en el worker y tareas de scheduler de ejecución breve. |
+| **Extensiones PHP ausentes** (`gd`, `zip`, `bcmath`, `pdo_mysql`).                                                | Activarlas desde Select PHP Version antes de la primera petición.                                                                             |
+| **Colas sin daemon**: cPanel no mantiene `queue:work` vivo.                                                       | Ejecución por cron con `--stop-when-empty`. Plan de último recurso: `QUEUE_CONNECTION=sync`, asumiendo el costo de latencia en la petición.   |
+| **Límite de correos por hora** del hosting y entregabilidad.                                                      | Envío asíncrono con reintentos, registro en `correo_log`, incidente `FALLA_CORREO` y SPF/DKIM del dominio configurados.                       |
+| **Assets no compilados** en el servidor (sin Node).                                                               | Compilar `public/build` antes de subir.                                                                                                       |
+| **Procesos largos** cortados por el hosting.                                                                      | `--max-time` en el worker y tareas de scheduler de ejecución breve.                                                                           |
 
 ## 8. Verificación posterior al despliegue
 
@@ -121,6 +121,4 @@ cPanel no mantiene procesos residentes, por lo que las dos piezas que en Docker 
 4. `php artisan schedule:list` muestra las tareas programadas; `correo_log` registra los envíos del cron.
 5. La bitácora de incidentes no registra `FALLA_CORREO` ni errores de disponibilidad.
 
-## 9. Síntesis para la defensa
-
-> El prototipo se validó en un entorno reproducible con Docker para eliminar la variabilidad entre máquinas. El código no depende de Docker: la configuración del entorno se resuelve con variables en `.env`, la persistencia es MySQL estándar y las tareas programadas usan el scheduler de Laravel, que en producción se dispara con cron. Desplegar en cPanel implica apuntar el DocumentRoot a `public/`, activar las extensiones PHP, apuntar las credenciales en `.env` y registrar dos tareas de cron. Docker queda como entorno de desarrollo y pruebas, no como requisito de producción.
+<br />
