@@ -12,7 +12,7 @@ Documento de gestión del proceso del proyecto **SmartBeauty Core System**. Regi
 | 2      | 4–5     | 24 | Catálogo, horarios laborales, algoritmo de disponibilidad con capacidad                | Completado |
 | 3      | 6–7     | 28 | Lista de espera (expiración 15 min), ciclos de retoque, envío de correos               | Completado |
 | 4      | 8–9     | 20 | Vistas responsivas, panel de administración, bitácora de incidentes, pruebas unitarias | Completado |
-| 5      | 10      | 14 | Cierre funcional, pruebas finales, documentación y defensa                             | En curso   |
+| 5      | 10      | 14 | Cierre funcional, pruebas finales, documentación y defensa                             | Completado |
 
 ***
 
@@ -38,12 +38,18 @@ Documento de gestión del proceso del proyecto **SmartBeauty Core System**. Regi
 
 ## 3. Tablero de estado (al cierre)
 
-| Por hacer                                                         | En curso                                                  | Terminado                                     |
-| ----------------------------------------------------------------- | --------------------------------------------------------- | --------------------------------------------- |
-| Manual de usuario con capturas de los flujos principales (EA3 C5) | Documentación final EA3 (informe, arquitectura y backlog) | HU-01 a HU-13                                 |
-| Informe ejecutivo de 2 páginas (EA3 C5)                           |                                                           | 9 de 9 requisitos funcionales (RF-01 a RF-09) |
-| Sesión de pruebas con el usuario final documentada (EA3 C3)       |                                                           | Arquitectura C4 niveles 1–2 y modelo de datos |
-| Pruebas de carga / latencia (RNF-01, sprint 5)                    |                                                           | Suite de 185 pruebas automatizadas            |
+Todo el alcance comprometido quedó **terminado** al cierre del proyecto (sprint 5).
+
+| Por hacer | En curso | Terminado                                                                 |
+| --------- | -------- | ------------------------------------------------------------------------- |
+| —         | —        | HU-01 a HU-13                                                             |
+|           |          | 9 de 9 requisitos funcionales (RF-01 a RF-09)                             |
+|           |          | Arquitectura C4 (niveles 1–2) y modelo de datos                           |
+|           |          | Suite de 212 pruebas automatizadas y cobertura                            |
+|           |          | Manual de usuario con capturas de los flujos principales (EA3 C5)         |
+|           |          | Informe ejecutivo de 2 páginas (EA3 C5)                                   |
+|           |          | Sesión de pruebas con el usuario final documentada (EA3 C3)               |
+|           |          | Pruebas de carga / latencia (RNF-01, sprint 5)                            |
 
 ***
 

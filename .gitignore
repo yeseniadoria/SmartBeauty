@@ -12,6 +12,12 @@
 /*.png
 /SPECS.md
 
+# ---- Documentos Word (NO versionar; se versiona el PDF) ----
+*.docx
+*.DOCX
+*.doc
+*.DOC
+
 # ---- OneDrive y archivos temporales ----
 .~*
 ~$*
