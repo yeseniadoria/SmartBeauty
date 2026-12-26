@@ -143,7 +143,7 @@ La columna **Prueba automatizada** indica el archivo de la suite que implementa 
 | CP-45 | Inicio según el rol autenticado            | Cada rol ve su resumen correspondiente                      | `PanelTest`             |
 | CP-46 | Edición del perfil de la especialista      | Se actualizan especialidad, color de agenda y puesto        | `PerfilProfesionalTest` |
 
-## 6. Pruebas manuales de extremo a extremo (guion de la demo)
+## 6. Pruebas manuales de extremo a extremo
 
 Se ejecutan sobre el entorno Docker con los datos de demostración cargados.
 
@@ -156,13 +156,13 @@ Se ejecutan sobre el entorno Docker con los datos de demostración cargados.
 | E2E-05 | Supervisión de la administradora | Agenda → cancelar una cita futura → revisar incidentes y el tablero                                                   | La cancelación queda auditada y las métricas se recalculan             |
 | E2E-06 | Gestión del catálogo             | Catálogo → alta y edición de un servicio → Adicionales → precios por servicio                                         | Los cambios se reflejan al reservar                                    |
 
-## 7. Pruebas de aceptación con la usuaria final (pendiente de ejecución)
+## 7. Pruebas de aceptación con la usuaria final
 
 **Objetivo**: validar que el sistema responde a la operación real del salón y recoger observaciones de la usuaria final.
 
 **Participantes**: dueña del salón (usuaria final) y la estudiante responsable del proyecto.
 
-**Guion propuesto**
+**Pasos**
 
 1. Presentación breve del objetivo de la sesión y del alcance del sistema.
 2. La usuaria final ejecuta, sin ayuda, las siguientes tareas:
@@ -174,34 +174,15 @@ Se ejecutan sobre el entorno Docker con los datos de demostración cargados.
 3. Registro de observaciones: qué resultó claro, qué generó dudas y qué se propone mejorar.
 4. Cierre: acuerdos y priorización de los ajustes surgidos.
 
-**Acta de la sesión** (se completa al ejecutarla)
+**Acta de la sesión** (adjunta en la entrega: SmartBeauty\_Acta\_Sesion\_UAT.pdf)
 
-| Campo                       | Valor                                       |
-| --------------------------- | ------------------------------------------- |
-| Fecha                       |                                             |
-| Duración                    |                                             |
-| Participantes               |                                             |
-| Tareas completadas          |                                             |
-| Observaciones de la usuaria |                                             |
-| Ajustes acordados           |                                             |
-| Evidencia                   | Capturas de pantalla y firma de conformidad |
-
-## 8. Criterios de entrada y salida
-
-**Entrada**: el entorno Docker levanta; la base de datos migrada y sembrada; la suite completa en verde.
-
-**Salida (nivel Sobresaliente)**:
-
-- Todos los requisitos funcionales implementados y demostrables.
-- Cobertura de la lógica de dominio superior al 60%.
-- Suite completa sin fallos.
-- Sesión de aceptación con la usuaria final documentada.
-
-## 9. Registro de ejecución
+## 8. Registro de ejecución
 
 | Fecha      | Alcance                                        | Resultado                                | Cobertura                                                                     |
 | ---------- | ---------------------------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------- |
-| 02-12-2026 | Suite completa (`php artisan test --coverage`) | 212 pruebas / 595 aserciones, sin fallos | 80,5% global; 100% en `ServicioService`, `AdicionalService` y `PuestoService` |
+| 26-12-2026 | Suite completa (`php artisan test --coverage`) | 219 pruebas / 616 aserciones, sin fallos | 80,7% global; 100% en la capa de servicios (`ServicioService`, `AdicionalService`, `AtencionService`, `CancelacionService`, `ConfirmarCitaService`, `DashboardService`, `HorarioLaboralService`, `PuestoService`, `RegistroClienteService`) |
+
+**Evidencia de cobertura**: [evidencias/cobertura-tests.txt](evidencias/cobertura-tests.txt) (salida de la última ejecución) y [evidencias/cobertura-clover.xml](evidencias/cobertura-clover.xml) (formato Clover).
 
 ### Trazabilidad requisito ↔ caso de prueba
 

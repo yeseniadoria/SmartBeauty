@@ -1,0 +1,385 @@
+
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true
+
+   PASS  Tests\Feature\AdicionalAdminTest
+  ✓ admin can see the adicionales list                                   0.25s  
+  ✓ non admin cannot access adicionales                                  0.02s  
+  ✓ admin can create an adicional                                        0.02s  
+  ✓ tipo must be a valid option                                          0.01s  
+  ✓ admin can update an adicional                                        0.01s  
+  ✓ admin can store the price of an adicional per service                0.01s  
+  ✓ prices cannot be negative                                            0.01s  
+  ✓ admin can disable and enable an adicional                            0.01s  
+
+   PASS  Tests\Feature\AdicionalServiceTest
+  ✓ it stores price and duration when both are informed                  0.01s  
+  ✓ it keeps the previous duration when only the price is updated        0.01s  
+  ✓ it does not duplicate the price row                                  0.01s  
+  ✓ it lists adicionales with their prices eager loaded                  0.01s  
+  ✓ it lists adicionales alphabetically                                  0.01s  
+
+   PASS  Tests\Feature\AgendaAdminTest
+  ✓ admin can see the business agenda                                    0.06s  
+  ✓ agenda filters by state                                              0.02s  
+  ✓ agenda filters by professional                                       0.02s  
+  ✓ admin can cancel a future appointment                                0.02s  
+  ✓ agenda shows cancel action for a future appointment                  0.02s  
+  ✓ admin can cancel an appointment regardless of state                  0.02s  
+  ✓ admin cannot cancel an appointment whose time passed                 0.02s  
+  ✓ admin cannot cancel a non cancellable appointment                    0.01s  
+  ✓ admin can register a no show                                         0.02s  
+  ✓ client role cannot access the business agenda                        0.01s  
+  ✓ professional cannot access the business agenda                       0.01s  
+  ✓ guest is redirected to login                                         0.01s  
+
+   PASS  Tests\Feature\AgendaServiceTest
+  ✓ granularidad uses default when not configured                        0.03s  
+  ✓ granularidad reads value from configuration                          0.01s  
+  ✓ granularidad never goes below five minutes                           0.01s  
+  ✓ capacidad efectiva counts only active profesionales with puesto      0.01s  
+  ✓ cotizar returns service values without adicionales                   0.01s  
+  ✓ cotizar sums active adicionales                                      0.01s  
+  ✓ cotizar ignores adicional with inactive row                          0.01s  
+  ✓ cotizar ignores inactive adicional                                   0.01s  
+  ✓ cotizar ignores adicional not linked to service                      0.01s  
+  ✓ cotizar throws for unknown service                                   0.01s  
+  ✓ disponibilidad is empty without active puestos                       0.01s  
+  ✓ disponibilidad is empty on global closure                            0.01s  
+  ✓ disponibilidad generates slots within working window                 0.01s  
+  ✓ disponibilidad excludes past slots                                   0.01s  
+  ✓ disponibilidad excludes slots overlapping professional appointment   0.02s  
+  ✓ disponibilidad respects block capacity                               0.01s  
+  ✓ disponibilidad applies partial closure for professional              0.01s  
+  ✓ disponibilidad is empty when closure covers whole window             0.01s  
+  ✓ disponibilidad adds extra opening window                             0.01s  
+  ✓ disponibilidad adds special schedule window                          0.01s  
+  ✓ disponibilidad ignores exception of another professional             0.01s  
+  ✓ disponibilidad ignores inactive professional                         0.01s  
+  ✓ disponibilidad is empty when professional has no schedule for the d… 0.02s  
+  ✓ disponibilidad extended duration reduces slots                       0.02s  
+
+   PASS  Tests\Feature\AtencionTest
+  ✓ professional starts a confirmed appointment                          0.03s  
+  ✓ cannot start an unconfirmed appointment                              0.02s  
+  ✓ finishing creates the retouch cycle                                  0.02s  
+  ✓ finishing without retouch cycle does not create a record             0.02s  
+  ✓ cannot finish an appointment that is not in progress                 0.01s  
+  ✓ marking no show registers an incident                                0.02s  
+  ✓ cannot mark no show on a finished appointment                        0.01s  
+  ✓ professional cannot operate another professionals appointment        0.02s  
+  ✓ client role cannot use attention endpoints                           0.01s  
+  ✓ guest is redirected to login                                         0.01s  
+  ✓ agenda shows start action for a confirmed appointment                0.02s  
+
+   PASS  Tests\Feature\CambiarContrasenaTest
+  ✓ authenticated user can see change password form                      0.02s  
+  ✓ guest is redirected to login                                         0.01s  
+  ✓ user can change its own password                                     0.02s  
+  ✓ wrong current password is rejected                                   0.02s  
+  ✓ new password must be at least eight characters                       0.02s  
+  ✓ new password confirmation must match                                 0.02s  
+  ✓ admin and professional can change their password                     0.02s  
+
+   PASS  Tests\Feature\CancelarCitaTest
+  ✓ cancels at exactly two hours as on time                              0.02s  
+  ✓ late cancellation creates a medium incident                          0.02s  
+  ✓ cancellation threshold uses configured hours                         0.02s  
+  ✓ client cannot cancel another clients appointment                     0.02s  
+  ✓ cannot cancel a cita in a non cancelable state                       0.02s  
+  ✓ client cannot cancel a cita whose time already passed                0.02s  
+  ✓ repeated late cancellation does not duplicate incidents              0.02s  
+  ✓ non client role cannot use the cancellation endpoint                 0.01s  
+  ✓ client sees cancel action for a future active appointment            0.02s  
+
+   PASS  Tests\Feature\ClienteAdminTest
+  ✓ admin can see the client list                                        0.02s  
+  ✓ client list filters by name                                          0.02s  
+  ✓ admin can see the client history                                     0.02s  
+  ✓ client role cannot access client records                             0.02s  
+  ✓ professional cannot access client records                            0.02s  
+  ✓ guest is redirected to login                                         0.01s  
+
+   PASS  Tests\Feature\ConfiguracionTest
+  ✓ admin can view configuration page                                    0.03s  
+  ✓ admin can update all parameters                                      0.02s  
+  ✓ invalid slot granularity is rejected                                 0.02s  
+  ✓ invalid boolean value is rejected                                    0.01s  
+  ✓ business name is required                                            0.01s  
+  ✓ admin can update business name                                       0.02s  
+  ✓ admin can upload a logo                                              0.03s  
+  ✓ uploading a new logo replaces the previous one                       0.02s  
+  ✓ invalid logo file is rejected                                        0.01s  
+  ✓ logo url is null when no logo is configured                          0.01s  
+  ✓ business name falls back to default                                  0.01s  
+  ✓ client cannot access configuration                                   0.01s  
+  ✓ guest is redirected to login                                         0.01s  
+
+   PASS  Tests\Feature\ConfirmacionCitaTest
+  ✓ confirmation email is queued and logged                              0.03s  
+  ✓ new reservation queues its confirmation email                        0.03s  
+  ✓ worker sends a valid signed link and marks email sent                0.02s  
+  ✓ valid signed link confirms a future pending appointment              0.02s  
+  ✓ unsigned link cannot confirm an appointment                          0.02s  
+  ✓ expired confirmation link is rejected                                0.01s  
+  ✓ reopening a confirmation link is idempotent                          0.02s  
+  ✓ cancelled appointment cannot be confirmed                            0.02s  
+  ✓ final mail failure is logged as an incident                          0.02s  
+  ✓ client can resend confirmation for an existing pending appointment   0.02s  
+  ✓ client cannot resend confirmation for another clients appointment    0.02s  
+  ✓ confirmation email is not queued for cancelled appointments          0.01s  
+  ✓ pending future appointment shows resend action                       0.02s  
+
+   PASS  Tests\Feature\DashboardTest
+  ✓ admin can see the dashboard                                          0.03s  
+  ✓ client cannot access the dashboard                                   0.02s  
+  ✓ guest is redirected to login                                         0.01s  
+  ✓ occupancy rate is computed from booked hours and capacity            0.02s  
+  ✓ no show rate is no show over total appointments                      0.01s  
+  ✓ recovered income sums only accepted offers in range                  0.01s  
+  ✓ metrics are zero without data                                        0.01s  
+
+   PASS  Tests\Feature\ExampleTest
+  ✓ root redirects to the panel                                          0.01s  
+
+   PASS  Tests\Feature\ExcepcionCalendarioAdminTest
+  ✓ admin can see the exception list                                     0.02s  
+  ✓ non admin cannot access exceptions                                   0.01s  
+  ✓ admin can create a global closure                                    0.02s  
+  ✓ admin can create an extra opening for a professional                 0.02s  
+  ✓ end date must be after start date                                    0.01s  
+  ✓ admin can toggle exception status                                    0.01s  
+
+   PASS  Tests\Feature\HorarioLaboralAdminTest
+  ✓ admin can see the schedule list                                      0.02s  
+  ✓ non admin cannot access schedules                                    0.01s  
+  ✓ admin can create a schedule block                                    0.02s  
+  ✓ end time must be after start time                                    0.01s  
+  ✓ admin can update a schedule block                                    0.01s  
+  ✓ admin can delete a schedule block                                    0.01s  
+
+   PASS  Tests\Feature\IncidenteTest
+  ✓ admin can see the incident log                                       0.03s  
+  ✓ client cannot access the incident log                                0.01s  
+  ✓ guest is redirected to login                                         0.01s  
+  ✓ filters incidents by severity                                        0.02s  
+  ✓ filters incidents by type                                            0.02s  
+  ✓ filters incidents by date range                                      0.02s  
+  ✓ policy allows viewing but forbids mutation                           0.01s  
+  ✓ incident table is append only without updated at                     0.01s  
+
+   PASS  Tests\Feature\ListaEsperaAdminTest
+  ✓ admin can see the global waitlist                                    0.02s  
+  ✓ waitlist filters by state                                            0.02s  
+  ✓ admin can see the slot offers                                        0.02s  
+  ✓ client role cannot access the global waitlist                        0.01s  
+  ✓ professional cannot access the global waitlist                       0.01s  
+  ✓ guest is redirected to login                                         0.01s  
+
+   PASS  Tests\Feature\ListaEsperaTest
+  ✓ offer expires after the window and goes to the next client           0.05s  
+  ✓ accepting the offer reassigns the appointment                        0.02s  
+  ✓ signed public link accepts the offer                                 0.02s  
+  ✓ cancelling an appointment offers the slot to the waitlist            0.02s  
+  ✓ slot below minimum lead is not offered                               0.01s  
+  ✓ client can join the waitlist                                         0.02s  
+
+   PASS  Tests\Feature\MantenimientoTest
+  ✓ admin can view maintenance page                                      0.02s  
+  ✓ maintenance shows system info                                        0.01s  
+  ✓ maintenance shows empty queue status                                 0.01s  
+  ✓ client cannot access maintenance                                     0.01s  
+  ✓ guest is redirected to login                                         0.01s  
+
+   PASS  Tests\Feature\PanelTest
+  ✓ admin sees today summary and waitlist count                          0.03s  
+  ✓ professional sees only her own appointments today                    0.02s  
+  ✓ client sees the next upcoming appointment                            0.02s  
+  ✓ guest is redirected to login                                         0.01s  
+
+   PASS  Tests\Feature\PerfilProfesionalTest
+  ✓ professional can see own profile                                     0.02s  
+  ✓ professional can update agenda color                                 0.02s  
+  ✓ professional can update specialty                                    0.02s  
+  ✓ invalid color is rejected                                            0.01s  
+  ✓ client cannot access professional profile                            0.01s  
+  ✓ guest is redirected to login                                         0.01s  
+
+   PASS  Tests\Feature\PuestoAdminTest
+  ✓ admin can see the puestos list                                       0.02s  
+  ✓ non admin cannot access puestos                                      0.01s  
+  ✓ admin can create a puesto                                            0.02s  
+  ✓ codigo must be unique                                                0.01s  
+  ✓ admin can update a puesto keeping its own code                       0.01s  
+  ✓ admin can disable and enable a puesto                                0.02s  
+
+   PASS  Tests\Feature\RecordatorioCitaTest
+  ✓ reminder is queued and logged within 24 hours                        0.02s  
+  ✓ reminder is not sent beyond the 24 hour window                       0.01s  
+  ✓ reminder is not sent for non confirmed appointments                  0.01s  
+  ✓ reminder is not sent twice                                           0.01s  
+  ✓ worker sends a valid signed link marking email sent                  0.02s  
+  ✓ signed public link cancels the appointment                           0.02s  
+  ✓ unsigned cancel link is rejected                                     0.02s  
+  ✓ final reminder failure is logged as an incident                      0.02s  
+
+   PASS  Tests\Feature\RecuperarContrasenaTest
+  ✓ forgot password form is accessible                                   0.02s  
+  ✓ requesting reset for existing email dispatches job                   0.02s  
+  ✓ requesting reset for unknown email does not dispatch job             0.01s  
+  ✓ invalid email is rejected                                            0.01s  
+  ✓ valid signed link shows reset form                                   0.02s  
+  ✓ invalid signed link is rejected                                      0.01s  
+  ✓ reset updates password hash                                          0.02s  
+  ✓ new password must be at least eight characters                       0.01s  
+  ✓ password confirmation must match                                     0.01s  
+  ✓ expired link is rejected                                             0.02s  
+
+   PASS  Tests\Feature\RegistroClienteTest
+  ✓ guest can see the registration form                                  0.03s  
+  ✓ guest can register and is authenticated                              0.02s  
+  ✓ registration works without phone                                     0.02s  
+  ✓ email must be unique                                                 0.01s  
+  ✓ password confirmation must match                                     0.01s  
+  ✓ authenticated user is redirected from registration                   0.01s  
+
+   PASS  Tests\Feature\RetoqueTest
+  ✓ finalized esmaltado appointment projects return after 21 days        0.02s  
+  ✓ does not mark reminder when client has a future active booking       0.02s  
+  ✓ sends retouch reminder within horizon without future booking         0.03s  
+  ✓ retouch reminder is not enqueued twice                               0.02s  
+  ✓ service without retouch cycle does not create a record               0.01s  
+  ✓ admin can see the retouch listing                                    0.03s  
+
+   PASS  Tests\Feature\ServicioAdminTest
+  ✓ admin can see the service catalog                                    0.03s  
+  ✓ non admin cannot access the service catalog                          0.01s  
+  ✓ admin can create a service                                           0.02s  
+  ✓ duracion must be a multiple of fifteen minutes                       0.01s  
+  ✓ tipo tecnica must be a valid option                                  0.01s  
+  ✓ admin can update a service                                           0.01s  
+  ✓ admin can disable and enable a service                               0.01s  
+  ✓ catalog is listed alphabetically                                     0.02s  
+
+   PASS  Tests\Feature\UsuarioAdminTest
+  ✓ admin can see the user list                                          0.02s  
+  ✓ non admin cannot access user management                              0.01s  
+  ✓ guest is redirected to login                                         0.01s  
+  ✓ admin can create a professional                                      0.02s  
+  ✓ admin can create an administrator without profile                    0.02s  
+  ✓ especialidad is required for professionals                           0.01s  
+  ✓ changing role syncs the profile rows                                 0.02s  
+  ✓ admin cannot remove own admin role                                   0.01s  
+  ✓ admin cannot disable own account                                     0.01s  
+  ✓ admin can disable and enable another user                            0.02s  
+  ✓ disabling a professional deactivates the profile row                 0.01s  
+
+  Tests:    219 passed (616 assertions)
+  Duration: 4.02s
+
+  Console/Commands/RetouchScanDailyCommand ............................ 100.0%  
+  Console/Commands/SendAppointmentRemindersCommand .................... 100.0%  
+  Console/Commands/WaitlistExpireOffersCommand ........................ 100.0%  
+  Exceptions/CitaNoCancelableException ................................ 100.0%  
+  Exceptions/OfertaNoDisponibleException .............................. 100.0%  
+  Exceptions/SlotNoDisponibleException ................................ 100.0%  
+  Exceptions/TransicionCitaInvalidaException .......................... 100.0%  
+  Http/Controllers/Admin/AdicionalController .......................... 100.0%  
+  Http/Controllers/Admin/AgendaAdminController  46, 102..105, 120..122 / 86.8%  
+  Http/Controllers/Admin/ClienteAdminController ....................... 100.0%  
+  Http/Controllers/Admin/ConfiguracionController ...................... 100.0%  
+  Http/Controllers/Admin/DashboardController .............. 29, 48..50 / 82.4%  
+  Http/Controllers/Admin/ExcepcionCalendarioController ........ 39..41 / 84.6%  
+  Http/Controllers/Admin/HorarioLaboralController ..................... 100.0%  
+  Http/Controllers/Admin/IncidenteController .......................... 100.0%  
+  Http/Controllers/Admin/ListaEsperaAdminController ................... 100.0%  
+  Http/Controllers/Admin/MantenimientoController .................. 23 / 95.7%  
+  Http/Controllers/Admin/PuestoController ............................. 100.0%  
+  Http/Controllers/Admin/RetoqueController ............................ 100.0%  
+  Http/Controllers/Admin/ServicioController ........................... 100.0%  
+  Http/Controllers/Admin/UsuarioController ............................ 100.0%  
+  Http/Controllers/Agenda/AceptarOfertaEsperaController ....... 29..32 / 69.2%  
+  Http/Controllers/Agenda/AceptarOfertaPublicaController ...... 23..24 / 66.7%  
+  Http/Controllers/Agenda/AtencionController .......................... 100.0%  
+  Http/Controllers/Agenda/CancelarCitaController ...................... 100.0%  
+  Http/Controllers/Agenda/CancelarCitaPublicaController ....... 30..31 / 71.4%  
+  Http/Controllers/Agenda/ConfirmarCitaController ..................... 100.0%  
+  Http/Controllers/Agenda/DisponibilidadController ...................... 0.0%  
+  Http/Controllers/Agenda/InscribirListaEsperaController .............. 100.0%  
+  Http/Controllers/Agenda/ListaEsperaController ......................... 0.0%  
+  Http/Controllers/Agenda/MiAgendaController ...................... 27 / 91.7%  
+  Http/Controllers/Agenda/MisCitasController ...................... 26 / 87.5%  
+  Http/Controllers/Agenda/RechazarOfertaEsperaController ................ 0.0%  
+  Http/Controllers/Agenda/ReenviarConfirmacionCitaController  30..32, 36..38 / 64.7%  
+  Http/Controllers/Agenda/ReservaController ................... 31..32 / 85.7%  
+  Http/Controllers/Auth/AuthenticatedSessionController .................. 0.0%  
+  Http/Controllers/Auth/RegistroController ............................ 100.0%  
+  Http/Controllers/Auth/RestablecerContrasenaController ....... 32..34 / 88.9%  
+  Http/Controllers/Auth/SolicitarRestablecimientoController ........... 100.0%  
+  Http/Controllers/Controller ......................................... 100.0%  
+  Http/Controllers/PanelController ............................ 55, 70 / 96.1%  
+  Http/Controllers/Perfil/CambiarContrasenaController ................. 100.0%  
+  Http/Controllers/Perfil/MiPerfilController .......................... 100.0%  
+  Http/Middleware/RoleMiddleware ...................................... 100.0%  
+  Http/Requests/Admin/AdicionalRequest ................................ 100.0%  
+  Http/Requests/Admin/ConfiguracionRequest ............................ 100.0%  
+  Http/Requests/Admin/ExcepcionCalendarioRequest ...................... 100.0%  
+  Http/Requests/Admin/HorarioLaboralRequest ........................... 100.0%  
+  Http/Requests/Admin/PuestoRequest ................................... 100.0%  
+  Http/Requests/Admin/ServicioRequest ................................. 100.0%  
+  Http/Requests/Admin/UsuarioRequest .................................. 100.0%  
+  Http/Requests/Agenda/CancelarCitaRequest ............................ 100.0%  
+  Http/Requests/Agenda/DisponibilidadRequest ............................ 0.0%  
+  Http/Requests/Agenda/InscribirListaEsperaRequest .................... 100.0%  
+  Http/Requests/Agenda/ReservaRequest ..................... 47..58, 59 / 65.6%  
+  Http/Requests/Auth/RegistroRequest .................................. 100.0%  
+  Http/Requests/Perfil/CambiarContrasenaRequest ................... 52 / 94.7%  
+  Http/Requests/Perfil/PerfilProfesionalRequest ....................... 100.0%  
+  Jobs/EnviarConfirmacionCita ...... 37, 45, 73..80, 101, 114..115, 78 / 77.8%  
+  Jobs/EnviarOfertaEspera ................... 45, 63, 81..123, 86..121 / 48.3%  
+  Jobs/EnviarRecordatorioCita ...... 37, 45, 79..86, 107, 120..121, 84 / 79.7%  
+  Jobs/EnviarRecordatorioRetoque  45, 52..57, 71..76, 54..55, 73..74, 102..137 / 43.7%  
+  Jobs/EnviarRestablecimientoContrasena ........................ 36..93 / 2.6%  
+  Mail/ConfirmacionCitaMail ................................... 25..34 / 14.3%  
+  Mail/OfertaEsperaMail ............................................... 100.0%  
+  Mail/RecordatorioCitaMail ................................... 26..35 / 14.3%  
+  Mail/RecordatorioRetoqueMail ........................................ 100.0%  
+  Mail/RestablecerContrasenaMail ........................................ 0.0%  
+  Models/Adicional ............................................ 36..42 / 57.1%  
+  Models/AdicionalServicio ........................................ 39 / 80.0%  
+  Models/CicloRetoque ............................................. 46 / 83.3%  
+  Models/Cita .................................................... 112 / 91.7%  
+  Models/CitaAdicional .................................................. 0.0%  
+  Models/Cliente .......................................... 33, 69..71 / 80.0%  
+  Models/Configuracion ................................................ 100.0%  
+  Models/CorreoLog .................................................... 100.0%  
+  Models/ExcepcionCalendario ...................................... 37 / 83.3%  
+  Models/HorarioLaboral ........................................... 34 / 75.0%  
+  Models/ListaEspera .............................................. 56 / 85.7%  
+  Models/OfertaEspera ................................................. 100.0%  
+  Models/Profesional ...................................... 38, 48..53 / 62.5%  
+  Models/Puesto ................................................... 30 / 75.0%  
+  Models/RegistroIncidente ............................................ 100.0%  
+  Models/Servicio ............................................. 35..50 / 50.0%  
+  Models/User ............................................. 50, 65, 80 / 70.0%  
+  Policies/RegistroIncidentePolicy .................................... 100.0%  
+  Providers/AppServiceProvider ........................................ 100.0%  
+  Services/AdicionalService ........................................... 100.0%  
+  Services/AgendaService .................................... 217..219 / 98.0%  
+  Services/AtencionService ............................................ 100.0%  
+  Services/CancelacionService ......................................... 100.0%  
+  Services/ConfirmarCitaService ....................................... 100.0%  
+  Services/DashboardService ........................................... 100.0%  
+  Services/ExcepcionCalendarioService ......................... 36..38 / 75.0%  
+  Services/HorarioLaboralService ...................................... 100.0%  
+  Services/ListaEsperaService  42, 87, 106, 112, 141..158, 198, 204, 181, 232, 260..281, 294, 315, 151..156, 278..279 / 76.7%  
+  Services/ProgramarConfirmacionCitaService ....... 29, 45..67, 52..62 / 48.6%  
+  Services/PuestoService .............................................. 100.0%  
+  Services/RecordatorioService ................... 65, 81..103, 88..98 / 63.5%  
+  Services/RegistroClienteService ..................................... 100.0%  
+  Services/ReservaService ........... 43, 50, 65, 76, 82, 99..103, 104 / 78.8%  
+  Services/RetoqueService  52, 62, 108..110, 128..136, 156..170, 134..168 / 73.2%  
+  Services/ServicioService ............................................ 100.0%  
+  Services/UsuarioService ............................... 63, 128, 150 / 95.4%  
+  ────────────────────────────────────────────────────────────────────────────  
+                                                                 Total: 80.7 %  
