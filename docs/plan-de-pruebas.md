@@ -182,7 +182,7 @@ Se ejecutan sobre el entorno Docker con los datos de demostración cargados.
 | ---------- | ---------------------------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------- |
 | 26-12-2026 | Suite completa (`php artisan test --coverage`) | 219 pruebas / 616 aserciones, sin fallos | 80,7% global; 100% en la capa de servicios (`ServicioService`, `AdicionalService`, `AtencionService`, `CancelacionService`, `ConfirmarCitaService`, `DashboardService`, `HorarioLaboralService`, `PuestoService`, `RegistroClienteService`) |
 
-**Evidencia de cobertura**: [evidencias/cobertura-tests.txt](evidencias/cobertura-tests.txt) (salida de la última ejecución) y [evidencias/cobertura-clover.xml](evidencias/cobertura-clover.xml) (formato Clover).
+**Evidencia de cobertura**: [evidencias-coverage/cobertura-tests.txt](evidencias-coverage/cobertura-tests.txt) (salida de la última ejecución) y [evidencias-coverage/cobertura-clover.xml](evidencias-coverage/cobertura-clover.xml) (formato Clover).
 
 ### Trazabilidad requisito ↔ caso de prueba
 

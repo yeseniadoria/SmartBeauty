@@ -8,8 +8,8 @@
 # ---- Documentos base / rúbricas (NO versionar) ----
 /*.pdf
 /*.PDF
-/*.PNG
 /*.png
+!/MER_SmartBeauty.png
 /SPECS.md
 
 # ---- Documentos Word (NO versionar; se versiona el PDF) ----

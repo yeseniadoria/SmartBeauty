@@ -119,8 +119,14 @@ docker compose up -d          # app, scheduler, queue, db y mailpit
 ```bash
 docker compose exec app composer install
 docker compose exec app php artisan key:generate
-docker compose exec app php artisan migrate --seed     # crea el esquema y carga datos de demostración
+docker compose exec app php artisan migrate --seed     # crea el esquema y carga catálogo, usuarios y horarios
 ```
+
+> `--seed` ejecuta `DatabaseSeeder` (catálogo, usuarios y horarios base). Para poblar las pantallas con datos operativos de demostración (citas, retoques, lista de espera, incidentes), ejecuta además:
+>
+> ```bash
+> docker compose exec app php artisan db:seed --class=DatosDemoSeeder
+> ```
 
 ### 5. Compilar los assets del frontend (en el host)
 
@@ -167,11 +173,11 @@ docker compose down -v        # elimina también el volumen de MySQL
 La suite se ejecuta dentro del contenedor y usa **SQLite en memoria**, por lo que no toca la base de datos de desarrollo.
 
 ```bash
-docker compose exec app php artisan test              # 185 pruebas / 532 aserciones
+docker compose exec app php artisan test              # 219 pruebas / 616 aserciones
 docker compose exec app php artisan test --coverage   # reporte de cobertura por archivo
 ```
 
-Cobertura de referencia del cierre: **73,3%** del código de `app/`, con el motor de agenda (`AgendaService`) sobre el 98%.
+Cobertura de referencia del cierre: **80,7%** del código de `app/`, con el motor de agenda (`AgendaService`) sobre el 98%.
 
 ---
 
@@ -200,8 +206,8 @@ docker compose exec app php artisan retouch:scan-daily
 SmartBeauty/
 ├── docker-compose.yml        # servicios: app, scheduler, queue, db, mailpit
 ├── docker/php/Dockerfile     # imagen PHP 8.2 + Apache + pcov
-├── docs/                     # arquitectura y backlog
-├── MER_SmartBeauty.mmd/.svg  # modelo entidad-relación
+├── docs/                     # arquitectura, backlog, plan de pruebas y entregables
+├── MER_SmartBeauty.mmd/.svg/.png  # modelo entidad-relación
 ├── src/                      # aplicación Laravel
 │   ├── app/
 │   │   ├── Http/Controllers  # Admin, Agenda, Auth, Perfil, Panel
@@ -213,7 +219,7 @@ SmartBeauty/
 │   ├── database/seeders      # datos de demostración
 │   ├── resources/views       # Blade + Tailwind
 │   ├── routes/web.php        # rutas y RBAC
-│   └── tests/                # 24 archivos de prueba (Unit + Feature)
+│   └── tests/                # 28 archivos de prueba (Unit + Feature)
 └── README.md
 ```
 
@@ -224,4 +230,5 @@ SmartBeauty/
 - [docs/arquitectura.md](docs/arquitectura.md) — diagramas C4 (nivel 1 y 2), topología Docker, decisiones técnicas justificadas y cambios respecto a la EA1.
 - [docs/despliegue.md](docs/despliegue.md) — equivalencia Docker ↔ cPanel, secuencia de despliegue en producción, tareas cron y riesgos.
 - [docs/backlog.md](docs/backlog.md) — sprints, backlog de historias de usuario, tablero de estado y trazabilidad RF ↔ HU ↔ commits.
-- `MER_SmartBeauty.mmd` / `MER_SmartBeauty.svg` — modelo entidad-relación (17 tablas, normalización 3FN).
+- [docs/plan-de-pruebas.md](docs/plan-de-pruebas.md) — plan de pruebas: 46 casos (CP-01 a CP-46), flujos E2E, trazabilidad RF y registro de ejecución con la evidencia de cobertura (`docs/evidencias-coverage/`).
+- `MER_SmartBeauty.mmd` / `MER_SmartBeauty.svg` / `MER_SmartBeauty.png` — modelo entidad-relación (17 tablas, normalización 3FN).
